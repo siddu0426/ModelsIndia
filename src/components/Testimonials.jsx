@@ -82,7 +82,7 @@ export default function Testimonials() {
           <div className="flex items-center justify-center gap-1 mt-4">
             {TESTIMONIALS.map((item, i) => (
               <button
-                key={item.author}
+                key={`${item.author}-${i}`}
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-label={`View testimonial from ${item.author}`}

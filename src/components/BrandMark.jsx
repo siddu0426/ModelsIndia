@@ -1,5 +1,5 @@
 /**
- * Minimal architectural brand mark + wordmark for ModelsIndia.
+ * Minimal architectural brand mark + wordmark for MODELS INDIA.
  */
 export default function BrandMark({ light = true }) {
   const primaryText = light ? 'text-[#F5F2EC]' : 'text-[#0E0F11]';
@@ -8,8 +8,8 @@ export default function BrandMark({ light = true }) {
   return (
     <a
       href="#top"
-      className="inline-flex items-center gap-3 min-h-[44px] group focus-visible:outline-none"
-      aria-label="ModelsIndia — Home"
+      className="inline-flex items-center gap-3 min-h-[44px] group focus-visible:outline-none shrink-0"
+      aria-label="MODELS INDIA — Home"
     >
       <svg
         width="30"
@@ -34,8 +34,8 @@ export default function BrandMark({ light = true }) {
         />
         <path d="M4 27H32" stroke="#B8935A" strokeWidth="1.75" strokeLinecap="round" />
       </svg>
-      <span className={`font-display text-xl tracking-tight ${primaryText}`}>
-        Models<span className="text-[#B8935A]">India</span>
+      <span className={`font-display text-lg sm:text-xl tracking-wide uppercase ${primaryText}`}>
+        MODELS <span className="text-[#B8935A]">INDIA</span>
       </span>
     </a>
   );

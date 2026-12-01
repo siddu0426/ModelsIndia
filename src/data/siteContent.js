@@ -1,17 +1,66 @@
 /**
  * ============================================================================
- * ModelsIndia — Centralized Content & Imagery Configuration
+ * MODELS INDIA — Centralized Content & Configuration
  * ============================================================================
- * Replace placeholder copy, Unsplash image URLs, client SVG logos, or contact
- * details below. Components import directly from this file so updates never
- * require hunting through JSX markup.
+ * Edit every piece of text, YouTube video ID, project photo, client name,
+ * career role, and contact detail in this single file.
+ *
+ * QUICK EDIT GUIDE:
+ *   1. Video ID & YouTube links  -> `YOUTUBE_CONFIG` (line ~22)
+ *   2. Real Project Gallery      -> `PROJECTS` (line ~195)
+ *   3. Contact, Phone, WhatsApp  -> `CONTACT_CONTENT` (line ~355)
+ *   4. Social Media URLs         -> `SOCIAL_LINKS` (line ~390)
+ * ============================================================================
  */
 
+/* --------------------------------------------------------------------------
+ * 1. YOUTUBE VIDEO CONFIGURATION ("See Our Work in Motion")
+ *    Change `featuredVideoId` in one place (accepts a 11-char ID or full URL).
+ * -------------------------------------------------------------------------- */
+export const YOUTUBE_FEATURED_VIDEO_ID = 'ymiIcr43Yxc';
+
+export const YOUTUBE_CONFIG = {
+  eyebrow: 'Studio Film',
+  heading: 'See Our Work in Motion',
+  supportingText:
+    'Step inside our scale-model workshop—from precision CNC and laser fabrication to dynamic lighting and turnkey installation.',
+  channelLabel: 'Visit MODELS INDIA on YouTube',
+  channelUrl: 'https://www.youtube.com/@modelsindia', // Replace with your exact YouTube channel URL
+  featuredVideo: {
+    id: YOUTUBE_FEATURED_VIDEO_ID,
+    title: 'MODELS INDIA — Architectural Scale Models & Experience Centers',
+    caption: 'Featured Studio Reel · 38+ Years of Precision Craft',
+  },
+  // Optional row of 2–3 additional videos below the main player.
+  // Set to [] (empty array) to hide the secondary row.
+  additionalVideos: [
+    {
+      id: 'ymiIcr43Yxc',
+      title: 'Smart City & Infrastructure Lighting Choreography',
+      duration: '02:15',
+    },
+    {
+      id: 'ymiIcr43Yxc',
+      title: 'Industrial Process & Turbine Cutaway Engineering',
+      duration: '01:48',
+    },
+    {
+      id: 'ymiIcr43Yxc',
+      title: 'Architectural Experience Center Walkthrough',
+      duration: '03:04',
+    },
+  ],
+};
+
+/* --------------------------------------------------------------------------
+ * 2. BRAND & NAVIGATION
+ * -------------------------------------------------------------------------- */
 export const SITE_META = {
-  brandName: 'ModelsIndia',
-  tagline: 'Precision Architectural Scale Models & Experience Centers',
+  companyName: 'MODELS INDIA',
+  tagline: 'WE MAKE MODELS CLOSE TO REALITY',
+  yearEstablished: '[YEAR]', // e.g. '1988'
   location: 'Hyderabad, India',
-  copyright: `© ${new Date().getFullYear()} ModelsIndia Studio Pvt. Ltd. All rights reserved.`,
+  copyright: `© ${new Date().getFullYear()} MODELS INDIA. All rights reserved.`,
 };
 
 export const NAV_LINKS = [
@@ -23,349 +72,456 @@ export const NAV_LINKS = [
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: 'Hyderabad · Architectural & Industrial Modelmakers',
-  headline: 'We build the future in miniature.',
-  subtext:
-    'From raw CAD drawings and master plans to museum-grade physical models and immersive experience centers.',
+  eyebrow: 'MODELS INDIA · EST. [YEAR]',
+  headline: 'WE MAKE MODELS CLOSE TO REALITY',
+  subtext: 'ARCHITECTURAL SCALE - MODEL STUDIO',
   primaryCta: { label: 'Start a Project', href: '#contact' },
   secondaryCta: { label: 'View Our Work', href: '#work' },
-  // Swap with a hero photograph of a flagship architectural model or studio table
   image: {
     src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85',
-    alt: 'Contemporary architectural glass towers illuminated at dusk, representing precision urban scale modeling',
+    alt: 'Contemporary architectural glass towers representing precision architectural scale modeling',
   },
 };
 
+/* --------------------------------------------------------------------------
+ * 3. TRUST STRIP — KEY STATS & MARQUEE CLIENTS
+ * -------------------------------------------------------------------------- */
 export const TRUST_STATS = [
-  { value: 18, suffix: '+', label: 'Years of Craft' },
-  { value: 420, suffix: '+', label: 'Scale Models Delivered' },
-  { value: 14, suffix: '', label: 'Countries Served' },
-  { value: 35, suffix: '+', label: 'Experience Centers Built' },
+  { value: 38, suffix: '+', label: 'Years of Excellence' },
+  { value: 100, suffix: '+', label: 'Projects Delivered' },
+  { value: 13, suffix: '', label: 'Countries Served' },
 ];
 
-/**
- * Placeholder grayscale client wordmarks.
- * To replace with real client logos, swap the `svg` or render an <img> tag in TrustStrip.jsx.
- */
-export const CLIENT_LOGOS = [
-  { id: 'prestige', name: 'Deccan Urban', subtitle: 'Real Estate' },
-  { id: 'gmr', name: 'Aeropolis', subtitle: 'Aviation' },
-  { id: 'lnt', name: 'Vanguard EPC', subtitle: 'Engineering' },
-  { id: 'tata', name: 'Indus Power', subtitle: 'Industrial' },
-  { id: 'hmrl', name: 'Metro Rail', subtitle: 'Transit' },
-  { id: 'meil', name: 'Narmada Infra', subtitle: 'Smart Cities' },
+export const CLIENTS_HEADER = 'Trusted by marquee names across India & abroad.';
+
+export const CLIENT_NAMES = [
+  'ABB India',
+  'Adani Group',
+  'Aditya Birla Group',
+  'Al Hamad Group — Dubai',
+  'Al Qudra Properties — Abu Dhabi',
+  'APCRDA',
+  'Aparna Housing',
+  'BHEL',
+  'Dubai Select',
+  'Emaar Properties',
+  'Essar Group',
+  'ETA Properties — Dubai',
+  'General Electric — USA',
+  'GMR Group',
+  'Godrej Properties',
+  'GVK Group',
+  'Hyundai Group',
+  'IJM Properties',
+  'India Cements',
+  'Indian Oil',
+  'Indu Properties',
+  'ITC Group',
+  'Jaypee Group',
+  'Microsoft India',
+  'Mindspace IT Parks',
+  'My Home Constructions',
+  'NTPC',
+  'NEEPCO',
+  'Nuclear Power Corporation',
+  'Ramoji Film City',
+  'Prestige Properties',
+  'Mahindra Lifespaces',
+  'Rolls Royce India',
+  'State Electricity Boards',
+  'L & T Group',
+  'Tashyeed Properties — Bahrain',
+  'Times of India',
+  'The Miniatures — Dubai',
+  'TVH Housing — Chennai',
+  'Vedanta Group',
+  'Vertex Homes',
+  'Radhey Constructions',
+  'SAS (Crown) Group',
+  'Praneeth Group',
 ];
 
+/* --------------------------------------------------------------------------
+ * 4. SERVICES (6 Core Sectors)
+ * -------------------------------------------------------------------------- */
 export const SERVICES_HEADER = {
   eyebrow: 'Capabilities',
   title: 'Engineered fidelity across every scale.',
   description:
-    'We partner with developers, lead architects, EPC contractors, and civic authorities to turn complex digital blueprints into tactile persuasion.',
+    'From architectural developments and industrial facilities to airports, smart cities and engineering systems—crafted with precision and clarity.',
 };
 
 export const SERVICES = [
   {
-    id: 'real-estate',
+    id: 'smart-cities',
     number: '01',
-    title: 'Real Estate Models',
-    scaleTag: '1:50 – 1:250',
-    description:
-      'High-rise residential towers, luxury villas, commercial campuses, and integrated townships crafted with micro-etched facades, landscaped podiums, and warm interior lighting.',
-    image:
-      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80',
-    alt: 'Modern residential high-rise facade detail',
-  },
-  {
-    id: 'industrial',
-    number: '02',
-    title: 'Industrial & Plant Models',
-    scaleTag: '1:100 – 1:500',
-    description:
-      'Color-coded process piping, turbine halls, pharmaceutical campuses, solar parks, and port terminals built directly from PDMS/Navisworks and engineering P&IDs.',
-    image:
-      'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1000&q=80',
-    alt: 'Precision industrial process piping and mechanical assemblies',
-  },
-  {
-    id: 'infrastructure',
-    number: '03',
-    title: 'Infrastructure & Smart City Models',
+    title: 'Smart Cities & Urban Development',
     scaleTag: '1:500 – 1:2500',
     description:
-      'International airport terminals, metro corridors, multi-modal transit hubs, and smart-city master plans designed for ministerial reviews and global investor summits.',
+      'Expansive master plans integrating civic corridors, zoning layers, transit networks, and interactive illumination for stakeholder briefings.',
     image:
       'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1000&q=80',
     alt: 'Aerial urban district and smart city master plan layout',
   },
   {
-    id: 'experience-centers',
+    id: 'architectural-developments',
+    number: '02',
+    title: 'Architectural Developments',
+    scaleTag: '1:50 – 1:250',
+    description:
+      'High-rise residential towers, commercial campuses, villas, and townships built with micro-etched facades and warm interior lighting.',
+    image:
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80',
+    alt: 'Contemporary architectural tower elevation',
+  },
+  {
+    id: 'industrial-facilities',
+    number: '03',
+    title: 'Industrial Facilities',
+    scaleTag: '1:100 – 1:500',
+    description:
+      'Smelters, power plants, manufacturing campuses, and heavy logistics hubs translated directly from client CAD and engineering layouts.',
+    image:
+      'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1000&q=80',
+    alt: 'Precision industrial plant piping and mechanical structures',
+  },
+  {
+    id: 'engineering-systems',
     number: '04',
-    title: 'Experience Centers',
-    scaleTag: 'Turnkey Interiors',
+    title: 'Engineering Systems',
+    scaleTag: 'Precision Cutaways',
     description:
-      'End-to-end architectural sales galleries combining hero scale models, spatial storytelling, acoustic zoning, hospitality lounges, and architectural millwork.',
-    image:
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80',
-    alt: 'Minimalist architectural gallery and client lounge interior',
-  },
-  {
-    id: 'interactive-ar',
-    number: '05',
-    title: 'Interactive & AR Displays',
-    scaleTag: 'Synchronized Tech',
-    description:
-      'iPad-controlled DMX zone illumination, projection-mapped terrain tables, motorized tower lifts, and augmented-reality overlays linking physical models to live floor plans.',
-    image:
-      'https://images.unsplash.com/photo-1496568816309-51d7c20e3b21?auto=format&fit=crop&w=1000&q=80',
-    alt: 'Illuminated urban skyline grid with warm architectural lighting',
-  },
-  {
-    id: 'display-cases',
-    number: '06',
-    title: 'Custom Display Cases',
-    scaleTag: 'Museum Grade',
-    description:
-      'Low-iron optically clear glass or cast acrylic enclosures, brushed brass and anodized aluminum plinths, and climate-sealed flight cases built for international shipping.',
+      'Working cutaways, turbines, defense and aerospace assemblies, and mechanical demonstration models engineered to sub-millimeter tolerances.',
     image:
       'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80',
-    alt: 'Architectural drafting table and structural craftsmanship',
+    alt: 'Technical drafting and precision mechanical engineering',
+  },
+  {
+    id: 'process-oil',
+    number: '05',
+    title: 'Process & Oil',
+    scaleTag: 'Color-Coded Piping',
+    description:
+      'Refineries, petrochemical complexes, pipelines, and offshore installations featuring accurate pipe racks, vessels, and process color coding.',
+    image:
+      'https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1000&q=80',
+    alt: 'Process and petrochemical refinery plant towers',
+  },
+  {
+    id: 'airports-aviation',
+    number: '06',
+    title: 'Airports & Aviation',
+    scaleTag: 'Terminal & Airside',
+    description:
+      'International terminal interiors, runway lighting, airside aprons, and passenger concourses built for aviation authorities and global expos.',
+    image:
+      'https://images.unsplash.com/photo-1496568816309-51d7c20e3b21?auto=format&fit=crop&w=1000&q=80',
+    alt: 'Illuminated modern aviation and urban corridor infrastructure',
   },
 ];
 
-export const PORTFOLIO_CATEGORIES = ['All', 'Real Estate', 'Industrial', 'Infrastructure'];
-
+/* --------------------------------------------------------------------------
+ * 5. REAL PROJECT GALLERY
+ *    Images are served from `/public/projects/<filename>` -> `/projects/<filename>`.
+ *    Add, reorder, or edit projects below without touching layout components.
+ * -------------------------------------------------------------------------- */
 export const PROJECTS = [
   {
-    id: 'neopolis-skyline',
-    title: 'Neopolis Financial District Towers',
-    category: 'Real Estate',
-    location: 'Kokapet, Hyderabad',
-    scale: '1:150',
-    dimensions: '3.2m × 2.4m',
-    year: '2026',
-    client: 'Deccan Urban Developments',
-    summary:
-      'A 48-storey twin-tower commercial and luxury residential centerpiece featuring etched anodized brass fins, multi-tier podium landscaping, and 120-channel programmable apartment lighting.',
-    deliverables: ['Master Plan Table', 'DMX iPad Lighting Control', 'Low-Iron Glass Plinth'],
-    image:
-      'https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Twin modern glass towers representing the Neopolis Financial District scale model',
+    id: 'quantum-valley',
+    title: 'Quantum Valley',
+    category: 'Smart Cities',
+    location: 'Amaravathi',
+    year: '[Year]',
+    client: '[Client]',
+    scale: '1:500',
+    shortDescription:
+      'Master-planned innovation and commercial tower district featuring illuminated glass facades, landscaped avenues, and synchronized presentation displays.',
+    coverImage: '/projects/amaravathi1.jpeg',
+    images: [
+      '/projects/amaravathi1.jpeg',
+      '/projects/amaravathi2.jpeg',
+      '/projects/amaravathi3.jpeg',
+    ],
   },
   {
-    id: 'shamshabad-terminal',
-    title: 'Deccan International Terminal Expansion',
-    category: 'Infrastructure',
-    location: 'Shamshabad, Telangana',
+    id: 'hyderabad-international-airport',
+    title: 'Hyderabad International Airport',
+    category: 'Airports',
+    location: 'Hyderabad',
+    year: '[Year]',
+    client: '[Client]',
     scale: '1:400',
-    dimensions: '4.5m × 2.8m',
-    year: '2025',
-    client: 'Aeropolis Infra Consortium',
-    summary:
-      'An expansive aviation master-plan model capturing airside aprons, dual parallel runways, automated people-mover tracks, and translucent tensile roof canopies for stakeholder briefings.',
-    deliverables: ['Runway & Airfield Lighting', 'CNC Topographic Base', 'Flight-Case Crating'],
-    image:
-      'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Sweeping contemporary terminal roof structure',
+    shortDescription:
+      'Detailed aviation terminal expansion model capturing sweeping roof canopies, elevated viaduct approaches, concourse interiors, and miniature passenger zones.',
+    coverImage: '/projects/airport2.jpeg',
+    images: [
+      '/projects/airport2.jpeg',
+      '/projects/airport1.jpeg',
+      '/projects/airport3.jpeg',
+      '/projects/airport4.jpeg',
+    ],
   },
   {
-    id: 'kakinada-green-hydrogen',
-    title: 'Coastal Green Hydrogen & Refinery Complex',
+    id: 'dsr-valar',
+    title: 'DSR Valar',
+    category: 'Architecture',
+    location: 'Hyderabad',
+    year: '[Year]',
+    client: 'DSR Group',
+    scale: '1:100',
+    shortDescription:
+      'High-rise luxury residential tower scale model featuring warm architectural interior illumination, manicured podium landscapes, and arrival portal detailing.',
+    coverImage: '/projects/dsrvalar1.jpeg',
+    imagePosition: 'object-[50%_22%]',
+    images: ['/projects/dsrvalar1.jpeg'],
+  },
+  {
+    id: 'vedanta-aluminium',
+    title: 'Vedanta Aluminium',
     category: 'Industrial',
-    location: 'Kakinada SEZ, Andhra Pradesh',
-    scale: '1:200',
-    dimensions: '3.6m × 2.0m',
-    year: '2025',
-    client: 'Indus Energy & Petrochem',
-    summary:
-      'Engineered from client 3D PDMS assemblies, featuring precision SLA-printed electrolyzer arrays, color-coded pipe racks, cryogenic storage spheres, and coastal jetty loading arms.',
-    deliverables: ['CAD-to-SLA Pipework', 'Color-Coded Process Zones', 'Executive Boardroom Table'],
-    image:
-      'https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Industrial petrochemical and hydrogen plant towers',
+    location: 'India',
+    year: '[Year]',
+    client: 'Vedanta Group',
+    scale: '1:250',
+    shortDescription:
+      'Integrated industrial plant and captive power complex replicating cooling towers, chimney stacks, switchyards, and precision process infrastructure.',
+    coverImage: '/projects/vedantaaluminium2.jpeg',
+    images: [
+      '/projects/vedantaaluminium2.jpeg',
+      '/projects/vedantaaluminium1.jpeg',
+    ],
   },
   {
-    id: 'jubilee-hills-pavilion',
-    title: 'The Pavilion at Jubilee Crest',
-    category: 'Real Estate',
-    location: 'Jubilee Hills, Hyderabad',
-    scale: '1:75',
-    dimensions: '2.4m × 1.8m',
-    year: '2026',
-    client: 'Solstice Estates',
-    summary:
-      'An ultra-luxury villa enclave model and complete 6,000 sq. ft. experience gallery, pairing handcrafted natural-stone contours with warm architectural spotlights and AR tablet views.',
-    deliverables: ['Turnkey Experience Center', '1:75 Villa Sectionals', 'AR Tablet Sync'],
-    image:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Luxury modern residential pavilion architecture with warm illumination',
-  },
-  {
-    id: 'pharma-city-masterplan',
-    title: 'Telangana Smart Life-Sciences Corridor',
-    category: 'Infrastructure',
-    location: 'Greater Hyderabad Region',
-    scale: '1:1500',
-    dimensions: '5.0m × 3.2m',
-    year: '2024',
-    client: 'State Infrastructure Authority',
-    summary:
-      'A multi-sector smart city showcase integrating highway interchanges, effluent treatment infrastructure, utility corridors, and synchronized overhead projection mapping.',
-    deliverables: ['Projection-Mapped Terrain', 'Modular Split Sections', 'Global Summit Installation'],
-    image:
-      'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Aerial urban development corridor and riverfront master plan',
-  },
-  {
-    id: 'vizag-automated-port',
-    title: 'Deep-Water Container Terminal & Rail Hub',
-    category: 'Industrial',
-    location: 'Visakhapatnam, India',
-    scale: '1:300',
-    dimensions: '3.8m × 2.1m',
-    year: '2024',
-    client: 'Vanguard Maritime Logistics',
-    summary:
-      'Detailed marine logistics model depicting ship-to-shore gantry cranes, automated stacking yards, intermodal freight sidings, and simulated water bathymetry.',
-    deliverables: ['CNC Acrylic Bathymetry', 'Custom Crane Miniatures', 'Protective Acrylic Hood'],
-    image:
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Container terminal and port logistics infrastructure',
+    id: 'bhel-frame-9',
+    title: 'BHEL Frame 9',
+    category: 'Engineering',
+    location: 'India',
+    year: '[Year]',
+    client: 'BHEL',
+    scale: '1:20',
+    shortDescription:
+      'Precision-engineered Frame 9 heavy-duty gas turbine cutaway and auxiliary engineering assembly built for technical demonstrations and exhibitions.',
+    // Leave empty or add `/projects/bhel-frame9.jpeg` when ready — graceful fallback renders automatically
+    coverImage: '',
+    images: [],
   },
 ];
 
+/* --------------------------------------------------------------------------
+ * 6. PROCESS STEPS (5-Stage Timeline)
+ * -------------------------------------------------------------------------- */
 export const PROCESS_HEADER = {
   eyebrow: 'Methodology',
-  title: 'Five disciplined stages from blueprint to unveiling.',
+  title: 'Five disciplined stages from CAD to handover.',
   description:
-    'Every commission follows a transparent engineering workflow with digital sign-offs before fabrication begins.',
+    'Design interpretation, model engineering, digital manufacturing, detailing, and interactive integration—executed under one roof.',
 };
 
 export const PROCESS_STEPS = [
   {
     step: '01',
-    title: 'Brief',
-    duration: 'Days 1–3',
+    title: 'Brief & Scope',
+    duration: 'Stage 01',
     description:
-      'We align on project objectives, viewing angles, target scale, lighting interactivity, shipping destination, and launch deadlines.',
+      'Drawings, scale, intent and use-case locked in a single document.',
   },
   {
     step: '02',
-    title: 'Design Study',
-    duration: 'Week 1–2',
+    title: 'Engineering Drawings',
+    duration: 'Stage 02',
     description:
-      'Our architects clean and translate your AutoCAD, Revit, or Navisworks files into printable 3D assemblies, palette samples, and lighting schematics.',
+      'CAD redrawn for fabrication — tolerances, materials and finishes specified.',
   },
   {
     step: '03',
     title: 'Fabrication',
-    duration: 'Week 2–4',
+    duration: 'Stage 03',
     description:
-      '5-axis CNC routing, industrial SLA/SLS 3D printing, and precision laser-etching shape every facade, contour, and structural truss to sub-millimeter tolerances.',
+      'Laser, CNC, 3D-print and hand-build run in parallel under one roof.',
   },
   {
     step: '04',
-    title: 'Detailing',
-    duration: 'Week 4–6',
+    title: 'Assembly & Detailing',
+    duration: 'Stage 04',
     description:
-      'Master artisans hand-finish miniature foliage, water bodies, automotive-grade paint coats, custom micro-LED circuits, and brushed brass plinths.',
+      'Landscape, lighting, signage and figures bring the model to life.',
   },
   {
     step: '05',
-    title: 'Installation',
-    duration: 'Final Week',
+    title: 'QC & Handover',
+    duration: 'Stage 05',
     description:
-      'Shock-isolated flight crating, white-glove delivery across India or overseas, on-site assembly, lighting calibration, and handover training.',
+      'Photograph, crate, install on site or in an experience center.',
   },
 ];
 
+/* Extended 8-discipline capabilities reference (displayed in About / Methodology overview) */
+export const WORKFLOW_CAPABILITIES = [
+  {
+    title: 'Design Interpretation',
+    description:
+      'Analysing client drawings, CAD files, layouts, master plans and engineering data to define scope, scale, functionality and presentation.',
+  },
+  {
+    title: 'Model Engineering',
+    description:
+      'Planning scale ratios, structural framework, material selection, lighting and interactive features for accurate realization.',
+  },
+  {
+    title: 'Digital Manufacturing',
+    description:
+      'Precision laser cutting and 3D printing to produce accurate model components and assemblies.',
+  },
+  {
+    title: 'Fabrication & Assembly',
+    description:
+      'Transforming manufactured components into complete scaled models through precision assembly, structural integration and finishing.',
+  },
+  {
+    title: 'Detailing & Finishing',
+    description:
+      'Surface finishing, landscaping, lighting integration, miniature components and visual enhancements for true-to-life realism.',
+  },
+  {
+    title: 'Interactive Solutions',
+    description:
+      'IoT integration, automated lighting, sensor-based activation, audio-visual and smart experience features.',
+  },
+  {
+    title: 'Experience Centers',
+    description:
+      'Immersive environments to showcase projects, developments, infrastructure, industrial facilities and future visions.',
+  },
+  {
+    title: 'Delivery & Installation',
+    description:
+      'End-to-end support for transportation, installation, testing, commissioning and final project handover.',
+  },
+];
+
+/* --------------------------------------------------------------------------
+ * 7. ABOUT / WHY US & CAREERS
+ * -------------------------------------------------------------------------- */
 export const ABOUT_CONTENT = {
-  eyebrow: 'The Studio',
-  title: 'Crafted in Hyderabad. Trusted across continents.',
+  eyebrow: 'About MODELS INDIA',
+  title: 'From design files to reality.',
   story:
-    'Founded in Hyderabad in 2008, ModelsIndia brings together architects, industrial engineers, mechatronics specialists, and master modelmakers under one 18,000 sq. ft. studio roof.',
+    'For over 38 years, Models India has helped organizations visualize, communicate and showcase complex projects through precision-engineered 3D & scaled models and immersive experience centers.',
   subStory:
-    'In an era saturated by fleeting screen renders, nothing commands a room—or closes conviction among investors, buyers, and civic leaders—like a physical model built with museum-level restraint.',
+    'From architectural developments and industrial facilities to airports, smart cities and engineering systems, we transform client-provided designs into realistic physical representations that support presentations, stakeholder engagement and decision-making.',
+  differentiatorLead:
+    'Engineering understanding, advanced manufacturing, skilled craftsmanship and interactive technologies — combined to deliver realistic physical representations with clarity and impact.',
   image: {
     src: 'https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=1200&q=80',
-    alt: 'ModelsIndia architectural design studio floor with workstations and natural daylight',
+    alt: 'MODELS INDIA architectural design studio workspace',
   },
   differentiators: [
     {
-      title: 'Direct CAD / BIM Translation',
+      title: 'Engineering Understanding',
       detail:
-        'Native ingestion of Revit, AutoCAD, SketchUp, Rhino, and PDMS engineering files—preserving architectural proportions without guesswork.',
+        'Analysing client drawings, CAD files, master plans, and engineering data to define exact scale ratios, structural frameworks, and functional clarity.',
     },
     {
-      title: 'In-House Mechatronics & DMX',
+      title: 'Advanced Manufacturing',
       detail:
-        'Custom-engineered micro-LED matrices, touch-screen unit selectors, motorized cutaway lifts, and synchronized AV integration.',
+        'In-house laser cutting, 5-axis CNC routing, and industrial 3D printing producing repeatable, sub-millimeter model assemblies.',
     },
     {
-      title: 'Experience Center Turnkey',
+      title: 'Skilled Craftsmanship',
       detail:
-        'Beyond the table: spatial design, acoustic walls, bespoke joinery, and architectural lighting for complete developer sales galleries.',
+        'True-to-life surface finishing, bespoke landscaping, miniature components, and museum-grade physical assembly.',
     },
     {
-      title: 'Global Crating & White-Glove Setup',
+      title: 'Interactive Technologies',
       detail:
-        'Modular aluminum-framed flight cases engineered for air freight across the Middle East, Europe, Southeast Asia, and North America.',
+        'IoT integration, automated zone lighting, sensor-based activation, AV synchronization, and turnkey experience centers.',
     },
   ],
 };
 
+export const CAREERS_CONTENT = {
+  eyebrow: 'Careers at MODELS INDIA',
+  title: 'Build with our studio team.',
+  description:
+    'We welcome architects, engineers, and skilled craftspeople passionate about physical precision and spatial storytelling.',
+  roles: [
+    { title: 'Architects', qualification: 'B.Arch · Full-time' },
+    { title: 'Civil Engineering', qualification: 'Diploma · B.Tech Civil' },
+    { title: 'Mechanical Engineering', qualification: 'Diploma · B.Tech Mechanical' },
+    { title: 'Electrical Engineering', qualification: 'Diploma Electrical' },
+    { title: 'Skilled Technicians', qualification: 'ITI Graduates' },
+    { title: 'Internships', qualification: 'B.Arch (4th / Final Year) · Diploma · Engineering' },
+    { title: 'Lateral Opportunities', qualification: '1–3 Years Relevant Experience' },
+  ],
+};
+
+/* --------------------------------------------------------------------------
+ * 8. TESTIMONIALS (Replace [QUOTE], [NAME], [ROLE / COMPANY] below)
+ * -------------------------------------------------------------------------- */
 export const TESTIMONIALS = [
   {
     quote:
-      'ModelsIndia translated 1,400 acres of master-plan CAD data into an extraordinary centerpiece for our ministerial presentation. Their lighting choreography turned complex phasing into an intuitive story.',
-    author: 'Raghavendra Rao',
-    role: 'Director of Master Planning, Aeropolis Infra',
-    project: '1:400 International Terminal Model',
+      '[QUOTE — Add client feedback on model accuracy, presentation impact, and timely delivery.]',
+    author: '[NAME]',
+    role: '[ROLE / COMPANY]',
+    project: 'Infrastructure & Aviation Showcase',
   },
   {
     quote:
-      'Our Jubilee Hills experience center doubled buyer walk-in conversion within the first quarter. The precision of the 1:75 villa sectionals and the calm materiality of the gallery exceeded every expectation.',
-    author: 'Ananya Deshmukh',
-    role: 'VP Design & Marketing, Solstice Estates',
-    project: 'The Pavilion Experience Center',
+      '[QUOTE — Add developer or architect endorsement on experience center or tower scale model.]',
+    author: '[NAME]',
+    role: '[ROLE / COMPANY]',
+    project: 'Architectural Development Model',
   },
   {
     quote:
-      'Few studios understand industrial P&IDs well enough to build an accurate 1:200 hydrogen facility. Their engineering rigor, color-coding discipline, and on-time air-freighted installation in Dubai were exemplary.',
-    author: 'Vikramaditya Nair',
-    role: 'Head of Capital Projects, Indus Energy',
-    project: '1:200 Green Hydrogen Complex',
+      '[QUOTE — Add industrial or engineering client testimonial on CAD-to-physical fidelity.]',
+    author: '[NAME]',
+    role: '[ROLE / COMPANY]',
+    project: 'Industrial & Engineering Model',
   },
 ];
 
+/* --------------------------------------------------------------------------
+ * 9. CONTACT DETAILS & SOCIAL LINKS
+ *    Update [ADDRESS], [PHONE], [EMAIL], [WHATSAPP], and social URLs here.
+ * -------------------------------------------------------------------------- */
 export const CONTACT_CONTENT = {
-  eyebrow: 'Start a Commission',
-  title: 'Tell us about your project.',
+  eyebrow: 'Start a Project',
+  title: 'Discuss your scale model or experience center.',
   description:
-    'Share your project scope, target scale, or launch timeline. Our lead studio architect responds within one business day with feasibility notes and an indicative schedule.',
+    'Share your CAD scope, target scale, or presentation timeline. Our engineering and studio team will respond with feasibility notes and next steps.',
   projectTypes: [
-    'Real Estate Scale Model',
-    'Industrial / Plant Model',
-    'Infrastructure / Smart City Model',
-    'Turnkey Experience Center',
-    'Interactive / AR Display Integration',
-    'Custom Museum Display Case',
+    'Smart Cities & Urban Development',
+    'Architectural Developments',
+    'Industrial Facilities',
+    'Engineering Systems',
+    'Process & Oil',
+    'Airports & Aviation',
+    'Experience Centers & Interactive Solutions',
+    'Careers / Internship Application',
   ],
   studioDetails: {
-    addressLine1: 'Plot 42, Road No. 12, Banjara Hills',
-    addressLine2: 'Hyderabad, Telangana 500034, India',
-    email: 'studio@modelsindia.in',
-    phone: '+91 40 2335 8490',
-    phoneHref: 'tel:+914023358490',
-    hours: 'Mon – Sat · 09:30 to 19:00 IST',
+    addressLine1: '[ADDRESS — Street / Studio Plot]',
+    addressLine2: 'Hyderabad, Telangana, India',
+    email: '[EMAIL]', // e.g. info@modelsindia.com
+    emailHref: 'mailto:info@modelsindia.com',
+    phone: '[PHONE]', // e.g. +91 40 XXXX XXXX
+    phoneHref: 'tel:+910000000000',
+    whatsapp: '[WHATSAPP NUMBER]', // e.g. +91 98XXX XXXXX
+    whatsappHref: 'https://wa.me/910000000000',
+    hours: 'Mon – Sat · 09:30 to 18:30 IST',
   },
 };
 
+export const SOCIAL_LINKS = [
+  { label: 'Instagram', href: 'https://instagram.com', icon: 'instagram' },
+  { label: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
+  { label: 'YouTube', href: 'https://youtube.com', icon: 'youtube' },
+  { label: 'Facebook', href: 'https://facebook.com', icon: 'facebook' },
+];
+
 export const FOOTER_CONTENT = {
   summary:
-    'Architectural scale-model studio and experience-center builder in Hyderabad, serving developers, architects, governments, and industry worldwide.',
-  socials: [
-    { label: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
-    { label: 'Instagram', href: 'https://instagram.com', icon: 'instagram' },
-    { label: 'YouTube', href: 'https://youtube.com', icon: 'youtube' },
-  ],
+    'For over 38 years, MODELS INDIA has engineered precision 3D & scaled architectural, industrial, aviation, and smart-city models alongside immersive experience centers.',
 };

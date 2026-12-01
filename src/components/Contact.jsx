@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Mail, MapPin, Phone, Clock } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Mail,
+  MapPin,
+  Phone,
+  Clock,
+  MessageCircle,
+} from 'lucide-react';
 import { CONTACT_CONTENT } from '../data/siteContent';
 import Reveal from './Reveal';
 
@@ -13,10 +21,18 @@ const INITIAL_FORM = {
 };
 
 /**
- * Contact & Project Enquiry Form with accessible validation and confirmation state.
+ * Contact & Project Enquiry Form with accessible validation, WhatsApp support, and confirmation state.
  */
-export default function Contact() {
-  const [form, setForm] = useState(INITIAL_FORM);
+export default function Contact({ prefilledType = '' }) {
+  const [form, setForm] = useState(() =>
+    prefilledType
+      ? {
+          ...INITIAL_FORM,
+          projectType: 'Careers / Internship Application',
+          message: `Applying / enquiring regarding: ${prefilledType}.`,
+        }
+      : INITIAL_FORM
+  );
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -75,7 +91,7 @@ export default function Contact() {
     <section id="contact" className="section-light section-pad">
       <div className="container-editorial">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* Left Column: Editorial Intro & Hyderabad Studio Details */}
+          {/* Left Column: Studio Address, Phone, Email, WhatsApp */}
           <Reveal className="lg:col-span-5 flex flex-col justify-between gap-10">
             <div>
               <div className="flex items-center gap-3 mb-4">
@@ -88,12 +104,12 @@ export default function Contact() {
               <p className="type-lead text-[#4B4842]">{CONTACT_CONTENT.description}</p>
             </div>
 
-            <div className="space-y-6 pt-8 border-t border-[var(--border-light)]">
+            <div className="space-y-5 pt-8 border-t border-[var(--border-light)]">
               <div className="flex items-start gap-4">
                 <MapPin className="w-5 h-5 text-[#8C6B38] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <p className="text-xs uppercase tracking-[0.16em] text-[#5E5A52] mb-1">
-                    Hyderabad Studio
+                    Address
                   </p>
                   <p className="text-sm sm:text-base text-[#0E0F11]">
                     {studioDetails.addressLine1}
@@ -107,10 +123,10 @@ export default function Contact() {
                 <Mail className="w-5 h-5 text-[#8C6B38] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <p className="text-xs uppercase tracking-[0.16em] text-[#5E5A52] mb-1">
-                    Direct Email
+                    Email
                   </p>
                   <a
-                    href={`mailto:${studioDetails.email}`}
+                    href={studioDetails.emailHref}
                     className="inline-flex items-center min-h-[44px] text-sm sm:text-base text-[#0E0F11] hover:text-[#7A5B2B] underline underline-offset-4"
                   >
                     {studioDetails.email}
@@ -122,13 +138,33 @@ export default function Contact() {
                 <Phone className="w-5 h-5 text-[#8C6B38] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <p className="text-xs uppercase tracking-[0.16em] text-[#5E5A52] mb-1">
-                    Telephone
+                    Phone
                   </p>
                   <a
                     href={studioDetails.phoneHref}
                     className="inline-flex items-center min-h-[44px] text-sm sm:text-base text-[#0E0F11] hover:text-[#7A5B2B]"
                   >
                     {studioDetails.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <MessageCircle
+                  className="w-5 h-5 text-[#8C6B38] shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-xs uppercase tracking-[0.16em] text-[#5E5A52] mb-1">
+                    WhatsApp
+                  </p>
+                  <a
+                    href={studioDetails.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center min-h-[44px] text-sm sm:text-base text-[#0E0F11] hover:text-[#7A5B2B]"
+                  >
+                    {studioDetails.whatsapp}
                   </a>
                 </div>
               </div>
@@ -163,7 +199,7 @@ export default function Contact() {
                   </h3>
                   <p className="text-sm sm:text-base text-[#4B4842] leading-relaxed">
                     Thank you, <span className="font-medium text-[#0E0F11]">{form.name}</span>.
-                    Our Hyderabad studio team has received your brief for{' '}
+                    The MODELS INDIA team has received your brief for{' '}
                     <span className="font-medium text-[#0E0F11]">{form.projectType}</span> and will
                     respond to <span className="font-medium text-[#0E0F11]">{form.email}</span>{' '}
                     within one business day.
@@ -171,7 +207,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center justify-center min-h-[48px] px-6 bg-[#0E0F11] hover:bg-[#23252A] text-[#F5F2EC] text-sm font-medium tracking-wide rounded-[2px] transition-colors"
+                    className="inline-flex items-center justify-center min-h-[48px] px-6 bg-[#0E0F11] hover:bg-[#23252A] text-[#F5F2EC] text-sm font-medium tracking-wide rounded-[2px] transition-colors cursor-pointer"
                   >
                     Submit Another Enquiry
                   </button>
@@ -193,7 +229,7 @@ export default function Contact() {
                         autoComplete="name"
                         value={form.name}
                         onChange={handleChange}
-                        placeholder="Arjun Reddy"
+                        placeholder="Your full name"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'err-name' : undefined}
                         className={`${inputBaseClass} ${
@@ -221,7 +257,7 @@ export default function Contact() {
                         autoComplete="organization"
                         value={form.company}
                         onChange={handleChange}
-                        placeholder="Deccan Urban Developers"
+                        placeholder="Organisation name"
                         aria-invalid={Boolean(errors.company)}
                         aria-describedby={errors.company ? 'err-company' : undefined}
                         className={`${inputBaseClass} ${
@@ -251,7 +287,7 @@ export default function Contact() {
                         autoComplete="email"
                         value={form.email}
                         onChange={handleChange}
-                        placeholder="arjun@company.in"
+                        placeholder="name@company.com"
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'err-email' : undefined}
                         className={`${inputBaseClass} ${
@@ -279,7 +315,7 @@ export default function Contact() {
                         autoComplete="tel"
                         value={form.phone}
                         onChange={handleChange}
-                        placeholder="+91 98490 00000"
+                        placeholder="+91 98XXX XXXXX"
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby={errors.phone ? 'err-phone' : undefined}
                         className={`${inputBaseClass} ${

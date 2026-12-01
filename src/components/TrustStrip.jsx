@@ -1,4 +1,4 @@
-import { CLIENT_LOGOS, TRUST_STATS } from '../data/siteContent';
+import { CLIENT_NAMES, CLIENTS_HEADER, TRUST_STATS } from '../data/siteContent';
 import { useCountUp, useInView } from '../hooks/useInView';
 
 function StatItem({ value, suffix, label, active }) {
@@ -18,7 +18,7 @@ function StatItem({ value, suffix, label, active }) {
 }
 
 /**
- * Trust Strip: Key studio metrics with animated counters + grayscale client logos.
+ * Trust Strip: Key studio metrics with animated counters + marquee client roster.
  */
 export default function TrustStrip() {
   const [statsRef, statsInView] = useInView({ threshold: 0.2 });
@@ -33,7 +33,7 @@ export default function TrustStrip() {
         {/* Animated Metrics Row */}
         <div
           ref={statsRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 pb-12 border-b border-[var(--border-light)]"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 pb-12 border-b border-[var(--border-light)]"
         >
           {TRUST_STATS.map((stat) => (
             <StatItem
@@ -46,40 +46,23 @@ export default function TrustStrip() {
           ))}
         </div>
 
-        {/* Client Logos Row (Grayscale Placeholders) */}
+        {/* Marquee Client Names */}
         <div className="pt-10">
           <div className="flex items-center gap-3 mb-7">
             <span className="inline-block w-6 h-[1px] bg-[#B8935A]" aria-hidden="true" />
-            <p className="text-xs uppercase tracking-[0.2em] text-[#4B4842] font-medium">
-              Selected Partners &amp; Institutions
+            <p className="text-xs sm:text-sm uppercase tracking-[0.18em] text-[#4B4842] font-medium">
+              {CLIENTS_HEADER}
             </p>
           </div>
 
-          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6 items-stretch">
-            {CLIENT_LOGOS.map((client) => (
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3 items-stretch">
+            {CLIENT_NAMES.map((name) => (
               <li
-                key={client.id}
-                className="h-full flex flex-col items-start sm:items-center justify-center p-4 border border-[var(--border-light)]/70 rounded-[2px] bg-white/40 grayscale opacity-75 hover:opacity-100 transition-opacity duration-300"
+                key={name}
+                className="h-full flex items-center justify-center text-center px-3 py-2.5 border border-[var(--border-light)]/80 rounded-[2px] bg-white/45 hover:border-[#0E0F11]/35 hover:bg-white/80 transition-colors duration-200"
               >
-                {/* Placeholder architectural wordmark — swap with real client SVG/IMG */}
-                <div className="flex items-center gap-2 text-[#0E0F11]">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                    className="shrink-0"
-                  >
-                    <rect x="3" y="3" width="8" height="18" stroke="currentColor" strokeWidth="1.6" />
-                    <rect x="13" y="9" width="8" height="12" stroke="currentColor" strokeWidth="1.6" />
-                  </svg>
-                  <span className="font-display text-sm sm:text-base tracking-tight font-medium">
-                    {client.name}
-                  </span>
-                </div>
-                <span className="text-[11px] uppercase tracking-[0.15em] text-[#5E5A52] mt-1">
-                  {client.subtitle}
+                <span className="text-xs sm:text-[13px] font-medium tracking-tight text-[#0E0F11]/85 leading-snug">
+                  {name}
                 </span>
               </li>
             ))}

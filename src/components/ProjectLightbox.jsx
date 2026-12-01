@@ -1,12 +1,51 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+import ProjectImage from './ProjectImage';
 
 /**
- * Accessible Lightbox Modal for Portfolio Projects.
- * Supports Escape to close and Left/Right arrow keys to cycle items.
+ * Accessible Lightbox Modal with swipeable multi-image gallery,
+ * keyboard navigation (ArrowLeft/Right for photos, Escape to close),
+ * and project prev/next controls.
  */
-export default function ProjectLightbox({ project, onClose, onPrev, onNext }) {
+export default function ProjectLightbox({
+  project,
+  onClose,
+  onPrevProject,
+  onNextProject,
+}) {
   const closeBtnRef = useRef(null);
+  const touchStartX = useRef(null);
+  const [imageIndex, setImageIndex] = useState(0);
+
+  const galleryImages = useMemo(() => {
+    if (!project) return [];
+    const list = project.images?.length
+      ? project.images
+      : project.coverImage
+        ? [project.coverImage]
+        : [];
+    return Array.from(new Set(list.filter(Boolean)));
+  }, [project]);
+
+  const totalImages = galleryImages.length;
+  const safeIdx = totalImages > 0 ? Math.min(imageIndex, totalImages - 1) : 0;
+  const currentSrc = totalImages > 0 ? galleryImages[safeIdx] : '';
+
+  const handlePrevImage = () => {
+    if (totalImages > 1) {
+      setImageIndex((i) => (i - 1 + totalImages) % totalImages);
+    } else {
+      onPrevProject();
+    }
+  };
+
+  const handleNextImage = () => {
+    if (totalImages > 1) {
+      setImageIndex((i) => (i + 1) % totalImages);
+    } else {
+      onNextProject();
+    }
+  };
 
   useEffect(() => {
     if (!project) return;
@@ -15,8 +54,20 @@ export default function ProjectLightbox({ project, onClose, onPrev, onNext }) {
 
     const handleKey = (e) => {
       if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowLeft') onPrev();
-      if (e.key === 'ArrowRight') onNext();
+      if (e.key === 'ArrowLeft') {
+        if (totalImages > 1) {
+          setImageIndex((i) => (i - 1 + totalImages) % totalImages);
+        } else {
+          onPrevProject();
+        }
+      }
+      if (e.key === 'ArrowRight') {
+        if (totalImages > 1) {
+          setImageIndex((i) => (i + 1) % totalImages);
+        } else {
+          onNextProject();
+        }
+      }
     };
 
     window.addEventListener('keydown', handleKey);
@@ -24,16 +75,31 @@ export default function ProjectLightbox({ project, onClose, onPrev, onNext }) {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKey);
     };
-  }, [project, onClose, onPrev, onNext]);
+  }, [project, totalImages, onClose, onPrevProject, onNextProject]);
 
   if (!project) return null;
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null || totalImages <= 1) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = touchStartX.current - endX;
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) handleNextImage();
+      else handlePrevImage();
+    }
+    touchStartX.current = null;
+  };
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-project-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-[#0E0F11]/92 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 lg:p-10 bg-[#0E0F11]/92 backdrop-blur-md"
       onClick={onClose}
     >
       <div
@@ -41,24 +107,24 @@ export default function ProjectLightbox({ project, onClose, onPrev, onNext }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Control Bar */}
-        <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-[#16181C]/95 backdrop-blur border-b border-[var(--border-dark)]">
-          <span className="text-xs uppercase tracking-[0.2em] text-[#B8935A]">
-            {project.category} · {project.year}
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#16181C]/95 backdrop-blur border-b border-[var(--border-dark)]">
+          <span className="text-xs uppercase tracking-[0.18em] text-[#B8935A] truncate">
+            {project.category} · {project.location}
           </span>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={onPrev}
+              onClick={onPrevProject}
               aria-label="Previous project"
-              className="inline-flex items-center justify-center w-11 h-11 border border-[var(--border-dark)] hover:border-[#B8935A] text-[#F5F2EC] rounded-[2px] transition-colors"
+              className="inline-flex items-center justify-center w-11 h-11 border border-[var(--border-dark)] hover:border-[#B8935A] text-[#F5F2EC] rounded-[2px] transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               type="button"
-              onClick={onNext}
+              onClick={onNextProject}
               aria-label="Next project"
-              className="inline-flex items-center justify-center w-11 h-11 border border-[var(--border-dark)] hover:border-[#B8935A] text-[#F5F2EC] rounded-[2px] transition-colors"
+              className="inline-flex items-center justify-center w-11 h-11 border border-[var(--border-dark)] hover:border-[#B8935A] text-[#F5F2EC] rounded-[2px] transition-colors cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -67,7 +133,7 @@ export default function ProjectLightbox({ project, onClose, onPrev, onNext }) {
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="inline-flex items-center justify-center w-11 h-11 bg-[#0E0F11] border border-[var(--border-dark)] hover:border-[#B8935A] text-[#F5F2EC] rounded-[2px] transition-colors ml-1"
+              className="inline-flex items-center justify-center w-11 h-11 bg-[#0E0F11] border border-[var(--border-dark)] hover:border-[#B8935A] text-[#F5F2EC] rounded-[2px] transition-colors ml-1 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -76,64 +142,120 @@ export default function ProjectLightbox({ project, onClose, onPrev, onNext }) {
 
         {/* Content Body */}
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-7 bg-[#0E0F11] relative aspect-[16/11] lg:aspect-auto lg:min-h-[440px]">
-            <img
-              src={project.image}
-              alt={project.alt}
-              className="w-full h-full object-cover"
-            />
+          {/* Swipeable Gallery Stage */}
+          <div className="lg:col-span-7 bg-[#0E0F11] flex flex-col">
+            <div
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="relative aspect-[16/11] lg:aspect-[16/12] w-full overflow-hidden select-none"
+            >
+              <ProjectImage
+                key={currentSrc || project.id}
+                src={currentSrc}
+                alt={`${project.title} — photo ${safeIdx + 1} of ${Math.max(totalImages, 1)}`}
+                title={project.title}
+                category={project.category}
+                sizes="(max-width: 1023px) 100vw, 60vw"
+                eager
+                darkFallback
+              />
+
+              {totalImages > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handlePrevImage}
+                    aria-label="Previous photo"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-[2px] bg-[#0E0F11]/80 hover:bg-[#B8935A] text-[#F5F2EC] hover:text-[#0E0F11] border border-[var(--border-dark)] transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNextImage}
+                    aria-label="Next photo"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-[2px] bg-[#0E0F11]/80 hover:bg-[#B8935A] text-[#F5F2EC] hover:text-[#0E0F11] border border-[var(--border-dark)] transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                  <div className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#0E0F11]/85 text-[#F5F2EC] text-xs tracking-widest tabular-nums rounded-[2px] border border-[var(--border-dark)]">
+                    0{safeIdx + 1} / 0{totalImages}
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* Thumbnail Strip */}
+            {totalImages > 1 && (
+              <div className="flex items-center gap-2 p-3 bg-[#121418] border-t border-[var(--border-dark)] overflow-x-auto">
+                {galleryImages.map((imgSrc, idx) => (
+                  <button
+                    key={imgSrc}
+                    type="button"
+                    onClick={() => setImageIndex(idx)}
+                    aria-label={`View photo ${idx + 1} of ${project.title}`}
+                    aria-current={idx === safeIdx ? 'true' : undefined}
+                    className={`relative w-20 h-14 shrink-0 overflow-hidden rounded-[2px] border transition-all cursor-pointer ${
+                      idx === safeIdx
+                        ? 'border-[#B8935A] opacity-100'
+                        : 'border-[var(--border-dark)] opacity-55 hover:opacity-90'
+                    }`}
+                  >
+                    <ProjectImage
+                      src={imgSrc}
+                      alt=""
+                      title={project.title}
+                      sizes="80px"
+                      darkFallback
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
+          {/* Project Details Column */}
           <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div>
               <p className="text-xs uppercase tracking-[0.18em] text-[#B3AEA4] mb-2">
-                {project.location}
+                {project.location} · {project.year}
               </p>
               <h3 id="lightbox-project-title" className="type-h3 text-[#F5F2EC] mb-4">
                 {project.title}
               </h3>
               <p className="type-body text-[#B3AEA4] text-sm sm:text-base mb-6">
-                {project.summary}
+                {project.shortDescription}
               </p>
 
-              {/* Technical Specifications Table */}
+              {/* Technical Specifications */}
               <dl className="grid grid-cols-2 gap-4 py-4 border-y border-[var(--border-dark)] text-sm">
                 <div>
                   <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4]">
-                    Scale
+                    Category
                   </dt>
-                  <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.scale}</dd>
+                  <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.category}</dd>
                 </div>
+                {project.scale && (
+                  <div>
+                    <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4]">
+                      Scale
+                    </dt>
+                    <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.scale}</dd>
+                  </div>
+                )}
                 <div>
                   <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4]">
-                    Footprint
-                  </dt>
-                  <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.dimensions}</dd>
-                </div>
-                <div className="col-span-2">
-                  <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4]">
-                    Commissioned By
+                    Client
                   </dt>
                   <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.client}</dd>
                 </div>
-              </dl>
-
-              {/* Deliverables Chips */}
-              <div className="mt-5">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4] mb-2.5">
-                  Scope Delivered
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.deliverables.map((item) => (
-                    <span
-                      key={item}
-                      className="text-xs px-2.5 py-1 bg-[#0E0F11] border border-[var(--border-dark)] text-[#F5F2EC]/90 rounded-[2px]"
-                    >
-                      {item}
-                    </span>
-                  ))}
+                <div>
+                  <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4]">
+                    Year
+                  </dt>
+                  <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.year}</dd>
                 </div>
-              </div>
+              </dl>
             </div>
 
             <a

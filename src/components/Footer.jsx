@@ -1,4 +1,4 @@
-import { FOOTER_CONTENT, NAV_LINKS, SITE_META } from '../data/siteContent';
+import { FOOTER_CONTENT, NAV_LINKS, SITE_META, SOCIAL_LINKS } from '../data/siteContent';
 import BrandMark from './BrandMark';
 
 function SocialIcon({ name }) {
@@ -20,6 +20,13 @@ function SocialIcon({ name }) {
       </svg>
     );
   }
+  if (name === 'facebook') {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+      </svg>
+    );
+  }
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
@@ -29,7 +36,7 @@ function SocialIcon({ name }) {
 }
 
 /**
- * Minimal Editorial Footer: BrandMark, quick navigation, social links, copyright.
+ * Minimal Editorial Footer: BrandMark, quick navigation, social links (IG, LI, YT, FB), copyright.
  */
 export default function Footer() {
   return (
@@ -70,13 +77,13 @@ export default function Footer() {
                 Connect
               </p>
               <div className="flex items-center gap-3">
-                {FOOTER_CONTENT.socials.map((item) => (
+                {SOCIAL_LINKS.map((item) => (
                   <a
                     key={item.label}
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`ModelsIndia on ${item.label}`}
+                    aria-label={`${SITE_META.companyName} on ${item.label}`}
                     className="inline-flex items-center justify-center w-11 h-11 border border-[var(--border-dark)] hover:border-[#B8935A] text-[#F5F2EC] hover:text-[#B8935A] rounded-[2px] transition-colors"
                   >
                     <SocialIcon name={item.icon} />
@@ -90,7 +97,7 @@ export default function Footer() {
         <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#B3AEA4]">
           <p>{SITE_META.copyright}</p>
           <p className="tracking-wider uppercase text-[#B3AEA4]">
-            Hyderabad · India · Worldwide Delivery
+            38+ Years · 100+ Projects · 13 Countries
           </p>
         </div>
       </div>
