@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ModelsIndia Design System Tokens
+   Color palette: #0E0F11 (charcoal dark), #F5F2EC (warm off-white), #B8935A (muted brass)
+   ========================================================================== */
+:root {
+  /* Core Palette */
+  --bg-dark: #0e0f11;
+  --bg-dark-elevated: #16181c;
+  --bg-light: #f5f2ec;
+  --bg-light-elevated: #ebe6dc;
+  --accent: #b8935a;
+  --accent-hover: #c9a46c;
+  --accent-muted: rgba(184, 147, 90, 0.16);
+
+  /* Text Tokens */
+  --text-on-dark: #f5f2ec;
+  --text-on-dark-muted: #b3aea4;
+  --text-on-light: #0e0f11;
+  --text-on-light-muted: #4b4842;
+
+  /* Hairline Borders */
+  --border-dark: rgba(245, 242, 236, 0.12);
+  --border-light: rgba(14, 15, 17, 0.13);
+  --border-accent: rgba(184, 147, 90, 0.45);
+
+  /* Typography */
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.65rem, 5.4vw + 0.85rem, 5.5rem);
+  --text-h2: clamp(2rem, 3.2vw + 0.75rem, 3.35rem);
+  --text-h3: clamp(1.3rem, 1.4vw + 0.75rem, 1.75rem);
+  --text-lead: clamp(1.0625rem, 0.8vw + 0.85rem, 1.3rem);
+  --text-body: clamp(0.975rem, 0.25vw + 0.9rem, 1.0625rem);
+
+  /* Layout & Spacing */
+  --section-py: clamp(4.5rem, 7vw, 7.5rem);
+  --container-px: clamp(1.25rem, 4vw, 3rem);
+  --radius-card: 2px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Section Theme Contexts */
+.section-dark {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+}
+
+.section-light {
+  background-color: var(--bg-light);
+  color: var(--text-on-light);
+}
+
+/* Base Reset & Accessibility */
+@layer base {
+  html {
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* High-visibility focus ring for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial Fluid Typography Helpers */
+.type-hero {
+  font-size: var(--text-hero);
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+}
+
+.type-h2 {
+  font-size: var(--text-h2);
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+}
+
+.type-h3 {
+  font-size: var(--text-h3);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+
+.type-lead {
+  font-size: var(--text-lead);
+  line-height: 1.55;
+}
+
+.type-body {
+  font-size: var(--text-body);
+  line-height: 1.68;
+}
+
+.container-editorial {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--container-px);
+}
+
+.section-pad {
+  padding-block: var(--section-py);
+}
+
+/* Subtle Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.75s var(--ease-editorial),
+    transform 0.75s var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle Image Hover Zoom */
+.img-zoom {
+  transition: transform 0.75s var(--ease-editorial);
+}
+
+.group:hover .img-zoom,
+.group:focus-within .img-zoom {
+  transform: scale(1.04);
+}
+
+/* Card Lift */
+.card-lift {
+  transition:
+    transform 0.4s var(--ease-editorial),
+    border-color 0.4s var(--ease-editorial),
+    box-shadow 0.4s var(--ease-editorial);
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .img-zoom,
+  .card-lift,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
