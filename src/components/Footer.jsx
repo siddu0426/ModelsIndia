@@ -44,8 +44,10 @@ export default function Footer() {
       <div className="container-editorial">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--border-dark)]">
           {/* Brand Summary */}
-          <div className="md:col-span-5 space-y-4">
-            <BrandMark light />
+          <div className="md:col-span-5 space-y-6">
+            <div className="py-2">
+              <BrandMark variant="footer" />
+            </div>
             <p className="text-sm text-[#B3AEA4] max-w-sm leading-relaxed">
               {FOOTER_CONTENT.summary}
             </p>

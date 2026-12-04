@@ -17,11 +17,50 @@ function StatItem({ value, suffix, label, active }) {
   );
 }
 
+const BADGE_CLASS =
+  'flex items-center justify-center text-center px-3.5 py-2.5 border border-[var(--border-light)]/80 rounded-[2px] bg-white/45 hover:border-[#0E0F11]/35 hover:bg-white/80 transition-colors duration-200 whitespace-nowrap shrink-0';
+
+function MarqueeRow({ names, direction }) {
+  const trackDirClass = direction === 'right' ? 'marquee-right' : 'marquee-left';
+
+  return (
+    <div className="marquee-row">
+      <div className={`marquee-track ${trackDirClass}`}>
+        <ul className="marquee-list flex items-center gap-3.5 pr-3.5 shrink-0">
+          {names.map((name, idx) => (
+            <li key={`a-${idx}`} className={BADGE_CLASS}>
+              <span className="text-xs sm:text-[13px] font-medium tracking-tight text-[#0E0F11]/85 leading-snug">
+                {name}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <ul
+          aria-hidden="true"
+          className="marquee-list marquee-duplicate flex items-center gap-3.5 pr-3.5 shrink-0"
+        >
+          {names.map((name, idx) => (
+            <li key={`b-${idx}`} className={BADGE_CLASS}>
+              <span className="text-xs sm:text-[13px] font-medium tracking-tight text-[#0E0F11]/85 leading-snug">
+                {name}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 /**
- * Trust Strip: Key studio metrics with animated counters + marquee client roster.
+ * Trust Strip: Key studio metrics with animated counters + seamless dual-row marquee client roster.
  */
 export default function TrustStrip() {
   const [statsRef, statsInView] = useInView({ threshold: 0.2 });
+
+  const midpoint = Math.ceil(CLIENT_NAMES.length / 2);
+  const row1Names = CLIENT_NAMES.slice(0, midpoint);
+  const row2Names = CLIENT_NAMES.slice(midpoint);
 
   return (
     <section
@@ -46,27 +85,28 @@ export default function TrustStrip() {
           ))}
         </div>
 
-        {/* Marquee Client Names */}
-        <div className="pt-10">
-          <div className="flex items-center gap-3 mb-7">
+        {/* Client Roster Header */}
+        <div className="pt-10 pb-7">
+          <div className="flex items-center gap-3">
             <span className="inline-block w-6 h-[1px] bg-[#B8935A]" aria-hidden="true" />
             <p className="text-xs sm:text-sm uppercase tracking-[0.18em] text-[#4B4842] font-medium">
               {CLIENTS_HEADER}
             </p>
           </div>
+        </div>
+      </div>
 
-          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3 items-stretch">
-            {CLIENT_NAMES.map((name) => (
-              <li
-                key={name}
-                className="h-full flex items-center justify-center text-center px-3 py-2.5 border border-[var(--border-light)]/80 rounded-[2px] bg-white/45 hover:border-[#0E0F11]/35 hover:bg-white/80 transition-colors duration-200"
-              >
-                <span className="text-xs sm:text-[13px] font-medium tracking-tight text-[#0E0F11]/85 leading-snug">
-                  {name}
-                </span>
-              </li>
-            ))}
-          </ul>
+      {/* Full-Width Dual-Row Marquee Region */}
+      <div role="region" aria-label="Our clients">
+        <ul className="sr-only">
+          {CLIENT_NAMES.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+
+        <div aria-hidden="true" className="flex flex-col gap-3.5">
+          <MarqueeRow names={row1Names} direction="left" />
+          <MarqueeRow names={row2Names} direction="right" />
         </div>
       </div>
     </section>

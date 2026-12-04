@@ -26,6 +26,7 @@ export const YOUTUBE_CONFIG = {
     'Step inside our scale-model workshop—from precision CNC and laser fabrication to dynamic lighting and turnkey installation.',
   channelLabel: 'Visit MODELS INDIA on YouTube',
   channelUrl: 'https://www.youtube.com/@modelsindia', // Replace with your exact YouTube channel URL
+  autoAdvanceMs: 5000,
   featuredVideo: {
     id: YOUTUBE_FEATURED_VIDEO_ID,
     title: 'MODELS INDIA — Architectural Scale Models & Experience Centers',
@@ -34,6 +35,11 @@ export const YOUTUBE_CONFIG = {
   // Optional row of 2–3 additional videos below the main player.
   // Set to [] (empty array) to hide the secondary row.
   additionalVideos: [
+    {
+      id: 'q1QS0fzGEpg',
+      title: 'Kingston Park Model',
+      duration: '02:55',
+    },
     {
       id: 'ymiIcr43Yxc',
       title: 'Smart City & Infrastructure Lighting Choreography',
@@ -58,22 +64,22 @@ export const YOUTUBE_CONFIG = {
 export const SITE_META = {
   companyName: 'MODELS INDIA',
   tagline: 'WE MAKE MODELS CLOSE TO REALITY',
-  yearEstablished: '[YEAR]', // e.g. '1988'
+  yearEstablished: '1988', // e.g. '1988'
   location: 'Hyderabad, India',
   copyright: `© ${new Date().getFullYear()} MODELS INDIA. All rights reserved.`,
 };
 
 export const NAV_LINKS = [
-  { label: 'Work', href: '#work' },
-  { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
   { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Work', href: '#work' },
+  { label: 'Process', href: '#process' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: 'MODELS INDIA · EST. [YEAR]',
-  headline: 'WE MAKE MODELS CLOSE TO REALITY',
+  eyebrow: `MODELS INDIA · EST. ${SITE_META.yearEstablished}`,
+  headline: 'Transforming Vision into Immersive 3D & Scaled Experiences',
   subtext: 'ARCHITECTURAL SCALE - MODEL STUDIO',
   primaryCta: { label: 'Start a Project', href: '#contact' },
   secondaryCta: { label: 'View Our Work', href: '#work' },
@@ -240,7 +246,6 @@ export const PROJECTS = [
     images: [
       '/projects/amaravathi1.jpeg',
       '/projects/amaravathi2.jpeg',
-      '/projects/amaravathi3.jpeg',
     ],
   },
   {

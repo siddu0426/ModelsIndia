@@ -5,20 +5,20 @@ import BrandMark from './BrandMark';
 
 /**
  * Sticky minimal navigation bar.
- * Collapses into a full-screen mobile overlay drawer below 1024px (lg).
+ * Always solid dark (#0E0F11) behind the logo so no bright/busy background
+ * ever creates a visible edge around the dark-background logo.
  */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Lock body scroll & support Escape key when mobile drawer is open
   useEffect(() => {
     if (!menuOpen) {
       document.body.style.overflow = '';
@@ -42,17 +42,18 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? 'bg-[#0E0F11]/92 backdrop-blur-md border-b border-[var(--border-dark)]'
-            : 'bg-gradient-to-b from-[#0E0F11]/85 via-[#0E0F11]/45 to-transparent'
+        className={`fixed inset-x-0 top-0 z-40 bg-[#0E0F11] border-b transition-colors duration-300 ${
+          scrolled ? 'border-[var(--border-dark)] shadow-lg shadow-black/25' : 'border-[#0E0F11]'
         }`}
       >
         <nav
           aria-label="Primary Navigation"
-          className="container-editorial flex items-center justify-between h-20"
+          className="container-editorial flex items-center justify-between py-4 sm:py-5"
         >
-          <BrandMark light />
+          {/* Left-aligned Logo with generous clear space (>= height of red square) */}
+          <div className="pr-4 sm:pr-8">
+            <BrandMark variant="navbar" />
+          </div>
 
           {/* Desktop Navigation Links */}
           <ul className="hidden lg:flex items-center gap-8">
@@ -102,12 +103,12 @@ export default function Navbar() {
           aria-label="Mobile Navigation"
           className="fixed inset-0 z-50 bg-[#0E0F11] text-[#F5F2EC] flex flex-col justify-between p-6 sm:p-10 lg:hidden"
         >
-          <div className="flex items-center justify-between h-14">
-            <BrandMark light />
+          <div className="flex items-center justify-between py-2">
+            <BrandMark variant="drawer" />
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
-              className="inline-flex items-center justify-center w-11 h-11 text-[#F5F2EC] border border-[var(--border-dark)] rounded-[2px] hover:border-[#B8935A]"
+              className="inline-flex items-center justify-center w-11 h-11 text-[#F5F2EC] border border-[var(--border-dark)] rounded-[2px] hover:border-[#B8935A] shrink-0"
               aria-label="Close navigation menu"
             >
               <X className="w-5 h-5" />
@@ -141,7 +142,7 @@ export default function Navbar() {
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <p className="text-xs text-[#B3AEA4] text-center tracking-wide">
-              Banjara Hills · Hyderabad, India
+              MODELS INDIA · Architectural Scale-Model Studio
             </p>
           </div>
         </div>

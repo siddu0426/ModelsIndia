@@ -47,7 +47,7 @@ export default function Hero() {
             </p>
           </div>
 
-          <h1 className="type-hero text-[#F5F2EC] mb-6 max-w-3xl">
+          <h1 className="font-display text-[#F5F2EC] text-[clamp(2.15rem,4.1vw+0.8rem,4.35rem)] leading-[1.08] tracking-[-0.024em] text-balance mb-6 max-w-4xl">
             {HERO_CONTENT.headline}
           </h1>
 
@@ -77,9 +77,9 @@ export default function Hero() {
         <div className="mt-12 sm:mt-16 pt-6 border-t border-[var(--border-dark)] flex flex-wrap items-center justify-between gap-4 text-xs tracking-widest uppercase text-[#B3AEA4]">
           <span>CAD · BIM · Physical Craft</span>
           <a
-            href="#trust"
+            href="#about"
             className="inline-flex items-center gap-2 min-h-[44px] hover:text-[#B8935A] transition-colors"
-            aria-label="Scroll to studio credentials"
+            aria-label="Scroll to about MODELS INDIA"
           >
             <span>Explore Studio</span>
             <ArrowDown className="w-3.5 h-3.5 text-[#B8935A]" aria-hidden="true" />
