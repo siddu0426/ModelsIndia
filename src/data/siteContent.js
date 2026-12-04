@@ -231,11 +231,28 @@ export const SERVICES = [
  *    Images are served from `/public/projects/<filename>` -> `/projects/<filename>`.
  *    Add, reorder, or edit projects below without touching layout components.
  * -------------------------------------------------------------------------- */
+export const CATEGORIES = [
+  { key: 'smart-cities', label: 'Smart Cities', fullName: 'Smart Cities & Urban Development' },
+  { key: 'architecture', label: 'Architecture', fullName: 'Architectural Developments' },
+  { key: 'industrial', label: 'Industrial', fullName: 'Industrial Facilities' },
+  { key: 'engineering', label: 'Engineering', fullName: 'Engineering Systems' },
+  { key: 'process-oil', label: 'Process & Oil', fullName: 'Process & Oil' },
+  { key: 'airports', label: 'Airports', fullName: 'Airports & Aviation Infrastructure' },
+];
+
 export const PROJECTS = [
+  // --- Smart Cities & Urban Development ---
+  {
+    id: 'amaravati',
+    title: 'Amaravati',
+    category: 'smart-cities',
+    coverImage: '',
+    images: [],
+  },
   {
     id: 'quantum-valley',
     title: 'Quantum Valley',
-    category: 'Smart Cities',
+    category: 'smart-cities',
     location: 'Amaravathi',
     year: '[Year]',
     client: '[Client]',
@@ -248,10 +265,128 @@ export const PROJECTS = [
       '/projects/amaravathi2.jpeg',
     ],
   },
+
+  // --- Architectural Developments ---
+  {
+    id: 'dsr-valar',
+    title: 'DSR Valar',
+    category: 'architecture',
+    location: 'Hyderabad',
+    year: '[Year]',
+    client: 'DSR Group',
+    scale: '1:100',
+    shortDescription:
+      'High-rise luxury residential tower scale model featuring warm architectural interior illumination, manicured podium landscapes, and arrival portal detailing.',
+    coverImage: '/projects/dsrvalar1.jpeg',
+    imagePosition: 'object-[50%_22%]',
+    images: ['/projects/dsrvalar1.jpeg'],
+  },
+  {
+    id: 'hotel-minsk',
+    title: 'Hotel Minsk',
+    category: 'architecture',
+    coverImage: '',
+    images: [],
+  },
+  {
+    id: 'malabar',
+    title: 'Malabar',
+    category: 'architecture',
+    coverImage: '',
+    images: [],
+  },
+  {
+    id: 'praneeth-ixora',
+    title: 'Praneeth Ixora',
+    category: 'architecture',
+    coverImage: '',
+    images: [],
+  },
+  {
+    id: 'radhey',
+    title: 'Radhey',
+    category: 'architecture',
+    coverImage: '',
+    images: [],
+  },
+
+  // --- Industrial Facilities ---
+  {
+    id: 'jindal-power',
+    title: 'Jindal Power',
+    category: 'industrial',
+    coverImage: '',
+    images: [],
+  },
+  {
+    id: 'jp-himachal-cement',
+    title: 'JP Himachal Cement',
+    category: 'industrial',
+    coverImage: '',
+    images: [],
+  },
+  {
+    id: 'vedanta-aluminium',
+    title: 'Vedanta Aluminium',
+    category: 'industrial',
+    location: 'India',
+    year: '[Year]',
+    client: 'Vedanta Group',
+    scale: '1:250',
+    shortDescription:
+      'Integrated industrial plant and captive power complex replicating cooling towers, chimney stacks, switchyards, and precision process infrastructure.',
+    coverImage: '/projects/vedantaaluminium2.jpeg',
+    images: [
+      '/projects/vedantaaluminium2.jpeg',
+      '/projects/vedantaaluminium1.jpeg',
+    ],
+  },
+  {
+    id: 'amns',
+    title: 'AMNS',
+    category: 'industrial',
+    coverImage: '',
+    images: [],
+  },
+
+  // --- Engineering Systems ---
+  {
+    id: 'bhel-frame-9',
+    title: 'BHEL Frame 9',
+    category: 'engineering',
+    location: 'India',
+    year: '[Year]',
+    client: 'BHEL',
+    scale: '1:20',
+    shortDescription:
+      'Precision-engineered Frame 9 heavy-duty gas turbine cutaway and auxiliary engineering assembly built for technical demonstrations and exhibitions.',
+    // Leave empty or add `/projects/bhel-frame9.jpeg` when ready — graceful fallback renders automatically
+    coverImage: '',
+    images: [],
+  },
+  {
+    id: 'bahrain-gas-turbine',
+    title: 'Bahrain Gas Turbine',
+    category: 'engineering',
+    location: 'Bahrain',
+    coverImage: '',
+    images: [],
+  },
+
+  // --- Process & Oil ---
+  {
+    id: 'essar-oil',
+    title: 'Essar Oil',
+    category: 'process-oil',
+    coverImage: '',
+    images: [],
+  },
+
+  // --- Airports & Aviation Infrastructure ---
   {
     id: 'hyderabad-international-airport',
     title: 'Hyderabad International Airport',
-    category: 'Airports',
+    category: 'airports',
     location: 'Hyderabad',
     year: '[Year]',
     client: '[Client]',
@@ -267,46 +402,26 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'dsr-valar',
-    title: 'DSR Valar',
-    category: 'Architecture',
-    location: 'Hyderabad',
-    year: '[Year]',
-    client: 'DSR Group',
-    scale: '1:100',
-    shortDescription:
-      'High-rise luxury residential tower scale model featuring warm architectural interior illumination, manicured podium landscapes, and arrival portal detailing.',
-    coverImage: '/projects/dsrvalar1.jpeg',
-    imagePosition: 'object-[50%_22%]',
-    images: ['/projects/dsrvalar1.jpeg'],
+    id: 'bangalore-international-airport',
+    title: 'Bangalore International Airport',
+    category: 'airports',
+    location: 'Bangalore',
+    coverImage: '',
+    images: [],
   },
   {
-    id: 'vedanta-aluminium',
-    title: 'Vedanta Aluminium',
-    category: 'Industrial',
-    location: 'India',
-    year: '[Year]',
-    client: 'Vedanta Group',
-    scale: '1:250',
-    shortDescription:
-      'Integrated industrial plant and captive power complex replicating cooling towers, chimney stacks, switchyards, and precision process infrastructure.',
-    coverImage: '/projects/vedantaaluminium2.jpeg',
-    images: [
-      '/projects/vedantaaluminium2.jpeg',
-      '/projects/vedantaaluminium1.jpeg',
-    ],
+    id: 'chennai-international-airport',
+    title: 'Chennai International Airport',
+    category: 'airports',
+    location: 'Chennai',
+    coverImage: '',
+    images: [],
   },
   {
-    id: 'bhel-frame-9',
-    title: 'BHEL Frame 9',
-    category: 'Engineering',
-    location: 'India',
-    year: '[Year]',
-    client: 'BHEL',
-    scale: '1:20',
-    shortDescription:
-      'Precision-engineered Frame 9 heavy-duty gas turbine cutaway and auxiliary engineering assembly built for technical demonstrations and exhibitions.',
-    // Leave empty or add `/projects/bhel-frame9.jpeg` when ready — graceful fallback renders automatically
+    id: 'vizag-bhogapuram-gmr-aerocity',
+    title: 'Vizag–Bhogapuram GMR Aerocity',
+    category: 'airports',
+    location: 'Vizag–Bhogapuram',
     coverImage: '',
     images: [],
   },

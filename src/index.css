@@ -466,6 +466,105 @@
   display: none;
 }
 
+/* Portfolio Filter Card Transition & Tab Edge Fade */
+@keyframes work-card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.work-card-enter {
+  animation: work-card-enter 0.25s var(--ease-editorial) both;
+}
+
+.work-tabs-scroll {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16px, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 16px, #000 calc(100% - 20px), transparent 100%);
+}
+
+@media (min-width: 1024px) {
+  .work-tabs-scroll {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Selected Commissions Horizontally Scrolling Gallery */
+.work-gallery-scroller {
+  --gap: 20px;
+  --rows: 1;
+  --col-w: calc((100% - var(--gap)) / 1.15);
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), 1fr);
+  grid-auto-columns: var(--col-w);
+  gap: var(--gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.work-gallery-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.work-gallery-card {
+  scroll-snap-align: start;
+  scroll-margin-inline: 24px;
+}
+
+.work-gallery-scroller[data-fade-left='true'][data-fade-right='true'] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+
+.work-gallery-scroller[data-fade-left='true']:not([data-fade-right='true']) {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 100%);
+}
+
+.work-gallery-scroller[data-fade-right='true']:not([data-fade-left='true']) {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+}
+
+@media (min-width: 640px) {
+  .work-gallery-scroller {
+    --rows: var(--gallery-rows, 2);
+    --col-w: calc((100% - var(--gap)) / 2);
+  }
+  .work-gallery-scroller[data-le-2='true'] {
+    --rows: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .work-gallery-scroller {
+    --col-w: calc((100% - 2 * var(--gap)) / 3);
+  }
+  .work-gallery-scroller[data-le-3='true'] {
+    --rows: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .work-gallery-scroller {
+    --col-w: calc((100% - 3 * var(--gap)) / 4);
+  }
+  .work-gallery-scroller[data-le-4='true'] {
+    --rows: 1;
+  }
+}
+
 .cap-reduced-grid {
   display: none;
 }
@@ -530,7 +629,8 @@
   .cap-sweep,
   .cap-sensor-ring,
   .cap-scale-pulse,
-  .cap-stage-text {
+  .cap-stage-text,
+  .work-card-enter {
     animation: none !important;
   }
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 /**
  * Responsive image component with lazy loading, object-fit: cover,
@@ -14,8 +14,10 @@ export default function ProjectImage({
   sizes = '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw',
   eager = false,
   darkFallback = false,
+  showPendingLabel = false,
 }) {
   const [failed, setFailed] = useState(false);
+  const patternId = useId();
   const showFallback = !src || failed;
 
   if (showFallback) {
@@ -37,7 +39,7 @@ export default function ProjectImage({
         >
           <defs>
             <pattern
-              id="bp-grid"
+              id={patternId}
               width="28"
               height="28"
               patternUnits="userSpaceOnUse"
@@ -50,7 +52,7 @@ export default function ProjectImage({
               />
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill="url(#bp-grid)" />
+          <rect width="100%" height="100%" fill={`url(#${patternId})`} />
         </svg>
 
         <div className="relative z-10 flex flex-col items-center gap-2.5 max-w-[240px]">
@@ -85,9 +87,11 @@ export default function ProjectImage({
           <span className="font-display text-base leading-snug opacity-90">
             {title || 'Scale Model Archive'}
           </span>
-          <span className="text-[11px] uppercase tracking-[0.14em] opacity-60">
-            Studio Photography Pending
-          </span>
+          {showPendingLabel && (
+            <span className="text-[11px] uppercase tracking-[0.14em] opacity-60">
+              Studio Photography Pending
+            </span>
+          )}
         </div>
       </div>
     );

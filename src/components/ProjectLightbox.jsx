@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { CATEGORIES } from '../data/siteContent';
 import ProjectImage from './ProjectImage';
+
+const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.key, c]));
 
 /**
  * Accessible Lightbox Modal with swipeable multi-image gallery,
@@ -79,6 +82,12 @@ export default function ProjectLightbox({
 
   if (!project) return null;
 
+  const catMeta = CATEGORY_MAP[project.category];
+  const categoryLabel = catMeta?.label || project.category;
+  const categoryFullName = catMeta?.fullName || project.category;
+  const headerMeta = [categoryLabel, project.location].filter(Boolean).join(' · ');
+  const subMeta = [project.location, project.year].filter(Boolean).join(' · ');
+
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
   };
@@ -109,7 +118,7 @@ export default function ProjectLightbox({
         {/* Top Control Bar */}
         <div className="sticky top-0 z-20 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#16181C]/95 backdrop-blur border-b border-[var(--border-dark)]">
           <span className="text-xs uppercase tracking-[0.18em] text-[#B8935A] truncate">
-            {project.category} · {project.location}
+            {headerMeta}
           </span>
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -154,10 +163,11 @@ export default function ProjectLightbox({
                 src={currentSrc}
                 alt={`${project.title} — photo ${safeIdx + 1} of ${Math.max(totalImages, 1)}`}
                 title={project.title}
-                category={project.category}
+                category={categoryLabel}
                 sizes="(max-width: 1023px) 100vw, 60vw"
                 eager
                 darkFallback
+                showPendingLabel
               />
 
               {totalImages > 1 && (
@@ -217,24 +227,36 @@ export default function ProjectLightbox({
           {/* Project Details Column */}
           <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div>
-              <p className="text-xs uppercase tracking-[0.18em] text-[#B3AEA4] mb-2">
-                {project.location} · {project.year}
-              </p>
+              {subMeta && (
+                <p className="text-xs uppercase tracking-[0.18em] text-[#B3AEA4] mb-2">
+                  {subMeta}
+                </p>
+              )}
               <h3 id="lightbox-project-title" className="type-h3 text-[#F5F2EC] mb-4">
                 {project.title}
               </h3>
-              <p className="type-body text-[#B3AEA4] text-sm sm:text-base mb-6">
-                {project.shortDescription}
-              </p>
+              {project.shortDescription && (
+                <p className="type-body text-[#B3AEA4] text-sm sm:text-base mb-6">
+                  {project.shortDescription}
+                </p>
+              )}
 
-              {/* Technical Specifications */}
+              {/* Technical Specifications (only non-empty fields rendered) */}
               <dl className="grid grid-cols-2 gap-4 py-4 border-y border-[var(--border-dark)] text-sm">
-                <div>
+                <div className="col-span-2 sm:col-span-1">
                   <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4]">
                     Category
                   </dt>
-                  <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.category}</dd>
+                  <dd className="text-[#F5F2EC] font-medium mt-0.5">{categoryFullName}</dd>
                 </div>
+                {project.location && (
+                  <div>
+                    <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4]">
+                      Location
+                    </dt>
+                    <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.location}</dd>
+                  </div>
+                )}
                 {project.scale && (
                   <div>
                     <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4]">
@@ -243,18 +265,22 @@ export default function ProjectLightbox({
                     <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.scale}</dd>
                   </div>
                 )}
-                <div>
-                  <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4]">
-                    Client
-                  </dt>
-                  <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.client}</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4]">
-                    Year
-                  </dt>
-                  <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.year}</dd>
-                </div>
+                {project.client && (
+                  <div>
+                    <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4]">
+                      Client
+                    </dt>
+                    <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.client}</dd>
+                  </div>
+                )}
+                {project.year && (
+                  <div>
+                    <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B3AEA4]">
+                      Year
+                    </dt>
+                    <dd className="text-[#F5F2EC] font-medium mt-0.5">{project.year}</dd>
+                  </div>
+                )}
               </dl>
             </div>
 
