@@ -227,6 +227,249 @@
   }
 }
 
+/* ==========================================================================
+   Build Journey / Capabilities Showcase (Scoped Styles)
+   ========================================================================== */
+.cap-blueprint-bg {
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 68% 50%, rgba(184, 147, 90, 0.14), transparent 60%),
+    repeating-linear-gradient(
+      to right,
+      rgba(184, 147, 90, 0.06) 0,
+      rgba(184, 147, 90, 0.06) 1px,
+      transparent 1px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(184, 147, 90, 0.06) 0,
+      rgba(184, 147, 90, 0.06) 1px,
+      transparent 1px,
+      transparent 48px
+    );
+}
+
+.cap-stage-num {
+  font-family: var(--font-serif);
+  font-size: clamp(4.75rem, 8.5vw, 8.5rem);
+  line-height: 0.92;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+
+@keyframes cap-stage-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cap-stage-text {
+  animation: cap-stage-enter 0.5s var(--ease-editorial) both;
+  will-change: transform, opacity;
+}
+
+@keyframes cap-dust-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(10px, -18px, 0);
+    opacity: 0.55;
+  }
+}
+
+.cap-dust {
+  animation: cap-dust-float 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cap-pulse-tag {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes cap-laser-travel {
+  0% {
+    transform: translate3d(180px, 340px, 0);
+  }
+  25% {
+    transform: translate3d(320px, 260px, 0);
+  }
+  50% {
+    transform: translate3d(460px, 340px, 0);
+  }
+  75% {
+    transform: translate3d(320px, 420px, 0);
+  }
+  100% {
+    transform: translate3d(180px, 340px, 0);
+  }
+}
+
+@keyframes cap-sensor-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes cap-spotlight-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Cumulative Isometric Scale Model SVG Layers */
+.cap-svg-layer {
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-editorial), transform 0.7s var(--ease-editorial);
+}
+
+.cap-draw {
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  transition: stroke-dashoffset 0.9s var(--ease-editorial), opacity 0.5s var(--ease-editorial);
+}
+
+.cap-rise {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.65s var(--ease-editorial), transform 0.75s var(--ease-editorial);
+  will-change: transform, opacity;
+}
+
+.cap-tree {
+  opacity: 0;
+  transform: scale(0.2);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.45s var(--ease-editorial), transform 0.5s var(--ease-editorial);
+}
+
+.cap-window {
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-editorial);
+}
+
+/* Stage 01: Design Interpretation */
+.cap-svg-stage.stage-1 #layer-blueprint {
+  opacity: 1;
+}
+.cap-svg-stage.stage-1 #layer-blueprint .cap-draw {
+  stroke-dashoffset: 0;
+}
+
+/* Stage 02: Model Engineering */
+.cap-svg-stage.stage-2 #layer-engineering {
+  opacity: 1;
+}
+.cap-svg-stage.stage-2 #layer-engineering .cap-draw {
+  stroke-dashoffset: 0;
+}
+.cap-svg-stage.stage-2 .cap-scale-pulse {
+  animation: cap-pulse-tag 2.2s ease-in-out infinite;
+}
+
+/* Stage 03: Digital Manufacturing */
+.cap-svg-stage.stage-3 #layer-laser {
+  opacity: 1;
+}
+.cap-svg-stage.stage-3 #layer-laser .cap-draw {
+  stroke-dashoffset: 0;
+}
+.cap-svg-stage[data-stage="3"] .cap-laser-head {
+  opacity: 1;
+  animation: cap-laser-travel 4.5s linear infinite;
+  will-change: transform;
+}
+.cap-svg-stage:not([data-stage="3"]) .cap-laser-head {
+  opacity: 0;
+}
+
+/* Stage 04: Fabrication & Assembly */
+.cap-svg-stage.stage-4 #layer-assembly {
+  opacity: 1;
+}
+.cap-svg-stage.stage-4 #layer-assembly .cap-rise {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Stage 05: Detailing & Finishing */
+.cap-svg-stage.stage-5 #layer-detailing {
+  opacity: 1;
+}
+.cap-svg-stage.stage-5 #layer-detailing .cap-tree {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stage 06: Interactive Solutions */
+.cap-svg-stage.stage-6 #layer-interactive {
+  opacity: 1;
+}
+.cap-svg-stage.stage-6 #layer-interactive .cap-window {
+  opacity: 1;
+}
+.cap-svg-stage.stage-6 .cap-sensor-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cap-sensor-pulse 2.2s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Stage 07: Experience Centers */
+.cap-svg-stage.stage-7 #layer-experience {
+  opacity: 1;
+}
+.cap-svg-stage.stage-7 .cap-sweep {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cap-spotlight-sweep 12s linear infinite;
+  will-change: transform;
+}
+
+/* Stage 08: Delivery & Installation */
+.cap-svg-stage.stage-8 #layer-handover {
+  opacity: 1;
+}
+.cap-svg-stage.stage-8 #layer-handover .cap-draw {
+  stroke-dashoffset: 0;
+}
+
+/* Hide horizontal scrollbar on mobile snap carousel while preserving swipe */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.cap-reduced-grid {
+  display: none;
+}
+
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -270,6 +513,42 @@
   }
 
   .marquee-duplicate {
+    display: none !important;
+  }
+
+  .cap-desktop-track,
+  .cap-mobile-track {
+    display: none !important;
+  }
+
+  .cap-reduced-grid {
+    display: block !important;
+  }
+
+  .cap-dust,
+  .cap-laser-head,
+  .cap-sweep,
+  .cap-sensor-ring,
+  .cap-scale-pulse,
+  .cap-stage-text {
+    animation: none !important;
+  }
+
+  .cap-svg-stage .cap-svg-layer,
+  .cap-svg-stage .cap-rise,
+  .cap-svg-stage .cap-tree,
+  .cap-svg-stage .cap-window {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .cap-svg-stage .cap-draw {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .cap-svg-stage .cap-laser-head {
     display: none !important;
   }
 }

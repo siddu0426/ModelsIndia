@@ -360,47 +360,74 @@ export const PROCESS_STEPS = [
   },
 ];
 
-/* Extended 8-discipline capabilities reference (displayed in About / Methodology overview) */
+/* Extended 8-discipline capabilities reference (displayed in About / Build Journey) */
 export const WORKFLOW_CAPABILITIES = [
   {
     title: 'Design Interpretation',
     description:
       'Analysing client drawings, CAD files, layouts, master plans and engineering data to define scope, scale, functionality and presentation.',
+    details: ['Drawings', 'CAD Files', 'Master Plans', 'Engineering Data'],
   },
   {
     title: 'Model Engineering',
     description:
       'Planning scale ratios, structural framework, material selection, lighting and interactive features for accurate realization.',
+    details: ['Scale Ratios', 'Structural Framework', 'Materials', 'Lighting'],
   },
   {
     title: 'Digital Manufacturing',
     description:
       'Precision laser cutting and 3D printing to produce accurate model components and assemblies.',
+    details: ['Laser Cutting', '3D Printing'],
   },
   {
     title: 'Fabrication & Assembly',
     description:
       'Transforming manufactured components into complete scaled models through precision assembly, structural integration and finishing.',
+    details: ['Fabrication', 'Assembly', 'Structural Integration', 'Finishing'],
   },
   {
     title: 'Detailing & Finishing',
     description:
       'Surface finishing, landscaping, lighting integration, miniature components and visual enhancements for true-to-life realism.',
+    details: [
+      'Surface Finishing',
+      'Landscaping',
+      'Lighting Integration',
+      'Miniature Components',
+      'Visual Enhancements',
+    ],
   },
   {
     title: 'Interactive Solutions',
     description:
       'IoT integration, automated lighting, sensor-based activation, audio-visual and smart experience features.',
+    details: [
+      'IoT Integration',
+      'Automated Lighting',
+      'Interactive Demos',
+      'Sensor-Based Activation',
+      'Audio-Visual',
+      'Smart Features',
+    ],
   },
   {
     title: 'Experience Centers',
     description:
       'Immersive environments to showcase projects, developments, infrastructure, industrial facilities and future visions.',
+    details: [
+      'Projects',
+      'Developments',
+      'Infrastructure',
+      'Industrial Facilities',
+      'Future Visions',
+    ],
   },
   {
     title: 'Delivery & Installation',
     description:
       'End-to-end support for transportation, installation, testing, commissioning and final project handover.',
+    details: ['Transportation', 'Installation', 'Testing', 'Commissioning', 'Handover'],
   },
 ];
 

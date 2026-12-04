@@ -3,17 +3,17 @@ import {
   ABOUT_CONTENT,
   CAREERS_CONTENT,
   SITE_META,
-  WORKFLOW_CAPABILITIES,
 } from '../data/siteContent';
 import Reveal from './Reveal';
+import CapabilitiesShowcase from './CapabilitiesShowcase';
 
 /**
- * About / Why Us: 38-year studio story, differentiators, 8-stage workflow, and careers.
+ * About / Why Us: 38-year studio story, differentiators, full-bleed Build Journey, and careers.
  */
 export default function About({ onSelectCareer }) {
   return (
     <section id="about" className="section-light section-pad border-b border-[var(--border-light)]">
-      <div className="container-editorial">
+      <div className="container-editorial pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Studio Photography */}
           <Reveal className="lg:col-span-5">
@@ -78,36 +78,15 @@ export default function About({ onSelectCareer }) {
             </div>
           </div>
         </div>
+      </div>
 
-        {/* End-to-End 8-Discipline Engineering Scope */}
-        <Reveal className="mt-16 pt-12 border-t border-[var(--border-light)]">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="inline-block w-6 h-[1px] bg-[#B8935A]" aria-hidden="true" />
-            <p className="text-xs uppercase tracking-[0.2em] text-[#4B4842] font-medium">
-              End-to-End Studio Capabilities
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {WORKFLOW_CAPABILITIES.map((cap, idx) => (
-              <div
-                key={cap.title}
-                className="p-5 bg-white/60 border border-[var(--border-light)] rounded-[2px]"
-              >
-                <span className="text-[11px] uppercase tracking-[0.18em] text-[#7A5B2B] font-medium">
-                  0{idx + 1}
-                </span>
-                <h4 className="font-display text-lg text-[#0E0F11] mt-1 mb-2">{cap.title}</h4>
-                <p className="text-xs sm:text-sm text-[#4B4842] leading-relaxed">
-                  {cap.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
+      {/* Full-bleed Dark Build Journey Showcase */}
+      <CapabilitiesShowcase />
 
-        {/* Careers Strip */}
-        {CAREERS_CONTENT.roles.length > 0 && (
-          <Reveal className="mt-16 pt-12 border-t border-[var(--border-light)]">
+      {/* Careers Strip */}
+      {CAREERS_CONTENT.roles.length > 0 && (
+        <div className="container-editorial">
+          <Reveal className="pt-14 sm:pt-16">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div>
                 <div className="flex items-center gap-3 mb-3">
@@ -147,8 +126,8 @@ export default function About({ onSelectCareer }) {
               ))}
             </div>
           </Reveal>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   );
 }
