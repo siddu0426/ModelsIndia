@@ -8,7 +8,7 @@
 export default function BrandMark({ variant = 'navbar' }) {
   const sizeClass =
     variant === 'footer'
-      ? 'h-12 sm:h-14 w-auto' // 48px–56px in footer
+      ? 'h-9 sm:h-10 w-auto' // 36px–40px in compact footer
       : 'h-10 sm:h-11 w-auto'; // 40px–44px in drawer
 
   if (variant === 'navbar') {

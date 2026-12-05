@@ -69,6 +69,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: 7.5rem;
   }
 
   body {
@@ -339,7 +341,112 @@
   }
 }
 
-/* Cumulative Isometric Scale Model SVG Layers */
+@keyframes ap-laser-travel {
+  0% {
+    transform: translate3d(286px, 254px, 0);
+  }
+  25% {
+    transform: translate3d(400px, 307px, 0);
+  }
+  45% {
+    transform: translate3d(370px, 322px, 0);
+  }
+  65% {
+    transform: translate3d(256px, 269px, 0);
+  }
+  82% {
+    transform: translate3d(236px, 322px, 0);
+  }
+  100% {
+    transform: translate3d(286px, 254px, 0);
+  }
+}
+
+@keyframes ap-light-chase {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  40%,
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes ap-plane-takeoff {
+  0% {
+    transform: translate3d(164px, 315px, 0) scale(0.95);
+    opacity: 0;
+  }
+  8% {
+    transform: translate3d(168px, 317px, 0) scale(1);
+    opacity: 1;
+  }
+  58% {
+    transform: translate3d(340px, 397px, 0) scale(1);
+    opacity: 1;
+  }
+  88% {
+    transform: translate3d(460px, 344px, 0) scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(460px, 344px, 0) scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes ap-plane-approach-takeoff {
+  0% {
+    transform: translate3d(68px, 224px, 0) scale(1.18);
+    opacity: 0;
+  }
+  22% {
+    transform: translate3d(172px, 319px, 0) scale(1);
+    opacity: 1;
+  }
+  44% {
+    transform: translate3d(272px, 365px, 0) scale(1);
+    opacity: 1;
+  }
+  54% {
+    transform: translate3d(206px, 335px, 0) scale(1);
+    opacity: 1;
+  }
+  78% {
+    transform: translate3d(344px, 399px, 0) scale(1);
+    opacity: 1;
+  }
+  96% {
+    transform: translate3d(465px, 340px, 0) scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(465px, 340px, 0) scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes cap-scene-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cap-scene-enter {
+  animation: cap-scene-fade-in 0.3s var(--ease-editorial) both;
+}
+
+.cap-svg-stage.cap-paused,
+.cap-svg-stage.cap-paused *,
+.cap-blueprint-bg.cap-paused .cap-stage-text {
+  animation-play-state: paused !important;
+}
+
+/* Cumulative Isometric Scale Model SVG Layers (shared by Building & Airport scenes) */
 .cap-svg-layer {
   opacity: 0;
   transition: opacity 0.6s var(--ease-editorial), transform 0.7s var(--ease-editorial);
@@ -371,19 +478,27 @@
   transition: opacity 0.45s var(--ease-editorial);
 }
 
+.ap-runway-light {
+  opacity: 0;
+}
+
+.ap-live-plane {
+  opacity: 0;
+}
+
 /* Stage 01: Design Interpretation */
-.cap-svg-stage.stage-1 #layer-blueprint {
+.cap-svg-stage.stage-1 .cap-layer-blueprint {
   opacity: 1;
 }
-.cap-svg-stage.stage-1 #layer-blueprint .cap-draw {
+.cap-svg-stage.stage-1 .cap-layer-blueprint .cap-draw {
   stroke-dashoffset: 0;
 }
 
 /* Stage 02: Model Engineering */
-.cap-svg-stage.stage-2 #layer-engineering {
+.cap-svg-stage.stage-2 .cap-layer-engineering {
   opacity: 1;
 }
-.cap-svg-stage.stage-2 #layer-engineering .cap-draw {
+.cap-svg-stage.stage-2 .cap-layer-engineering .cap-draw {
   stroke-dashoffset: 0;
 }
 .cap-svg-stage.stage-2 .cap-scale-pulse {
@@ -391,15 +506,20 @@
 }
 
 /* Stage 03: Digital Manufacturing */
-.cap-svg-stage.stage-3 #layer-laser {
+.cap-svg-stage.stage-3 .cap-layer-laser {
   opacity: 1;
 }
-.cap-svg-stage.stage-3 #layer-laser .cap-draw {
+.cap-svg-stage.stage-3 .cap-layer-laser .cap-draw {
   stroke-dashoffset: 0;
 }
-.cap-svg-stage[data-stage="3"] .cap-laser-head {
+.cap-svg-stage[data-stage="3"] .bld-laser-head {
   opacity: 1;
   animation: cap-laser-travel 4.5s linear infinite;
+  will-change: transform;
+}
+.cap-svg-stage[data-stage="3"] .ap-laser-head {
+  opacity: 1;
+  animation: ap-laser-travel 4.8s linear infinite;
   will-change: transform;
 }
 .cap-svg-stage:not([data-stage="3"]) .cap-laser-head {
@@ -407,29 +527,38 @@
 }
 
 /* Stage 04: Fabrication & Assembly */
-.cap-svg-stage.stage-4 #layer-assembly {
+.cap-svg-stage.stage-4 .cap-layer-assembly {
   opacity: 1;
 }
-.cap-svg-stage.stage-4 #layer-assembly .cap-rise {
+.cap-svg-stage.stage-4 .cap-layer-assembly .cap-rise {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 
 /* Stage 05: Detailing & Finishing */
-.cap-svg-stage.stage-5 #layer-detailing {
+.cap-svg-stage.stage-5 .cap-layer-detailing {
   opacity: 1;
 }
-.cap-svg-stage.stage-5 #layer-detailing .cap-tree {
+.cap-svg-stage.stage-5 .cap-layer-detailing .cap-tree {
   opacity: 1;
   transform: scale(1);
 }
 
 /* Stage 06: Interactive Solutions */
-.cap-svg-stage.stage-6 #layer-interactive {
+.cap-svg-stage.stage-6 .cap-layer-interactive {
   opacity: 1;
 }
-.cap-svg-stage.stage-6 #layer-interactive .cap-window {
+.cap-svg-stage.stage-6 .cap-layer-interactive .cap-window {
   opacity: 1;
+}
+.cap-svg-stage.stage-6 .ap-runway-light {
+  animation: ap-light-chase 2.1s ease-in-out infinite;
+  will-change: opacity;
+}
+.cap-svg-stage.stage-6 .ap-beacon-sweep {
+  transform-origin: 0 0;
+  animation: cap-spotlight-sweep 6s linear infinite;
+  will-change: transform;
 }
 .cap-svg-stage.stage-6 .cap-sensor-ring {
   transform-box: fill-box;
@@ -437,9 +566,13 @@
   animation: cap-sensor-pulse 2.2s ease-out infinite;
   will-change: transform, opacity;
 }
+.cap-svg-stage[data-stage="6"] .ap-live-plane {
+  animation: ap-plane-takeoff 9s linear infinite;
+  will-change: transform, opacity;
+}
 
 /* Stage 07: Experience Centers */
-.cap-svg-stage.stage-7 #layer-experience {
+.cap-svg-stage.stage-7 .cap-layer-experience {
   opacity: 1;
 }
 .cap-svg-stage.stage-7 .cap-sweep {
@@ -448,13 +581,21 @@
   animation: cap-spotlight-sweep 12s linear infinite;
   will-change: transform;
 }
+.cap-svg-stage[data-stage="7"] .ap-live-plane {
+  animation: ap-plane-approach-takeoff 12s linear infinite;
+  will-change: transform, opacity;
+}
 
 /* Stage 08: Delivery & Installation */
-.cap-svg-stage.stage-8 #layer-handover {
+.cap-svg-stage.stage-8 .cap-layer-handover {
   opacity: 1;
 }
-.cap-svg-stage.stage-8 #layer-handover .cap-draw {
+.cap-svg-stage.stage-8 .cap-layer-handover .cap-draw {
   stroke-dashoffset: 0;
+}
+.cap-svg-stage[data-stage="8"] .ap-live-plane {
+  animation: ap-plane-approach-takeoff 15s linear infinite;
+  will-change: transform, opacity;
 }
 
 /* Hide horizontal scrollbar on mobile snap carousel while preserving swipe */
@@ -565,8 +706,732 @@
   }
 }
 
+/* Careers Section: Light Warm-Sand Surface & 3D Spotlight Carousel */
+.careers-spotlight-section {
+  --c-bg-top: #e9e3d6;
+  --c-bg-bottom: #f1ece2;
+  --c-card: #16181c;
+  --c-card-hover: #1d2026;
+  --c-brass: #b8935a;
+  --c-brass-text: #8f6e38;
+  --c-brass-hover: #c9a46c;
+  --c-brass-soft: #e3c58f;
+  --c-spark: #e31e24;
+  --c-ink: #0e0f11;
+  --c-muted: #4b4842;
+  --c-line: rgba(245, 242, 236, 0.12);
+  --c-line-brass: rgba(184, 147, 90, 0.4);
+  --glow-x: 50%;
+  background: linear-gradient(180deg, var(--c-bg-top) 0%, var(--c-bg-bottom) 100%);
+  color: var(--c-ink);
+}
+
+.careers-stage-glow {
+  left: var(--glow-x);
+  transform: translateX(-50%);
+  transition: left 700ms var(--ease-editorial);
+}
+
+.careers-light-grid {
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(184, 147, 90, 0.06) 0,
+      rgba(184, 147, 90, 0.06) 1px,
+      transparent 1px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(184, 147, 90, 0.06) 0,
+      rgba(184, 147, 90, 0.06) 1px,
+      transparent 1px,
+      transparent 48px
+    );
+  -webkit-mask-image: radial-gradient(ellipse 84% 74% at 50% 45%, #000 32%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 74% at 50% 45%, #000 32%, transparent 100%);
+}
+
+@keyframes careers-spark-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.careers-spark-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: var(--c-spark);
+  animation: careers-spark-pulse 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.careers-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: linear-gradient(to right, var(--c-brass-text), var(--c-brass));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.85s var(--ease-editorial);
+}
+
+.careers-underline.is-drawn {
+  transform: scaleX(1);
+}
+
+@keyframes careers-ripple-anim {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(18);
+    opacity: 0;
+  }
+}
+
+.careers-ripple {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(227, 197, 143, 0.55) 0%, rgba(184, 147, 90, 0) 72%);
+  pointer-events: none;
+  animation: careers-ripple-anim 260ms var(--ease-editorial) forwards;
+}
+
+.careers-spot-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.careers-spot-card {
+  --mx: 50%;
+  --my: 50%;
+  --px: 0px;
+  --py: 0px;
+  position: absolute;
+  background-color: var(--c-card);
+  border: 1px solid var(--c-line);
+  transform: translate3d(var(--sp-x-mobile, 0%), var(--sp-y, 0px), 0)
+    scale(var(--sp-scale, 1))
+    rotateY(var(--sp-ry, 0deg));
+  opacity: var(--sp-opacity, 1);
+  filter: blur(var(--sp-blur, 0px));
+  z-index: var(--sp-z, 1);
+  visibility: var(--sp-vis, visible);
+  pointer-events: var(--sp-pe, auto);
+  will-change: transform, opacity;
+  transition:
+    transform var(--glide-ms, 1400ms) cubic-bezier(0.25, 0.1, 0.25, 1) var(--glide-delay, 120ms),
+    opacity var(--glide-ms, 1400ms) cubic-bezier(0.25, 0.1, 0.25, 1) var(--glide-delay, 120ms),
+    filter var(--glide-ms, 1400ms) cubic-bezier(0.25, 0.1, 0.25, 1) var(--glide-delay, 120ms),
+    border-color 0.35s var(--ease-editorial),
+    box-shadow 0.4s var(--ease-editorial),
+    visibility 0s linear 0s;
+}
+
+.careers-spot-card[data-active='true'] {
+  --glide-delay: 0ms;
+}
+
+.careers-spot-card:not([data-active='true']) {
+  --glide-delay: 120ms;
+}
+
+.careers-spot-card[data-visible='false'] .careers-scene-canvas {
+  display: none;
+}
+
+.careers-scene-grid {
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(184, 147, 90, 0.08) 0,
+      rgba(184, 147, 90, 0.08) 1px,
+      transparent 1px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(184, 147, 90, 0.08) 0,
+      rgba(184, 147, 90, 0.08) 1px,
+      transparent 1px,
+      transparent 24px
+    );
+  transition: transform 0.25s var(--ease-editorial);
+}
+
+.cs-layer-mid,
+.cs-layer-fg {
+  transition: transform 0.25s var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .careers-spot-card.is-active .careers-scene-grid {
+    transform: translate3d(calc(var(--px) * 0.35), calc(var(--py) * 0.35), 0);
+  }
+  .careers-spot-card.is-active .cs-layer-mid {
+    transform: translate3d(calc(var(--px) * 0.7), calc(var(--py) * 0.7), 0);
+  }
+  .careers-spot-card.is-active .cs-layer-fg {
+    transform: translate3d(calc(var(--px) * 1.05), calc(var(--py) * 1.05), 0);
+  }
+}
+
+@keyframes careers-head-slide {
+  from {
+    opacity: 0.25;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.careers-spot-card.is-active .careers-card-head {
+  animation: careers-head-slide 0.42s var(--ease-editorial) both;
+}
+
+/* --------------------------------------------------------------------------
+   7 Careers SVG Scene Animations (Active runs, Side freezes, Paused halts)
+   -------------------------------------------------------------------------- */
+@keyframes cs-draw-520 {
+  from {
+    stroke-dashoffset: 520;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cs-draw-200 {
+  from {
+    stroke-dashoffset: 200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cs-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cs-arch-pencil {
+  0% {
+    transform: translate3d(108px, 146px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(108px, 98px, 0);
+  }
+  42% {
+    transform: translate3d(144px, 42px, 0);
+  }
+  60% {
+    transform: translate3d(200px, 42px, 0);
+  }
+  78% {
+    transform: translate3d(234px, 92px, 0);
+  }
+  92% {
+    transform: translate3d(234px, 146px, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(108px, 146px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes cs-arch-ruler {
+  0%,
+  100% {
+    transform: translate3d(92px, 158px, 0);
+  }
+  50% {
+    transform: translate3d(106px, 158px, 0);
+  }
+}
+
+@keyframes cs-arch-compass {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: rotate(10deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes cs-civil-col {
+  from {
+    transform: translate3d(0, 22px, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes cs-civil-jib {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes cs-civil-load {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes cs-spin-cw {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cs-spin-ccw {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes cs-mech-laser {
+  0% {
+    transform: translate3d(212px, 130px, 0);
+  }
+  25% {
+    transform: translate3d(296px, 130px, 0);
+  }
+  50% {
+    transform: translate3d(296px, 166px, 0);
+  }
+  75% {
+    transform: translate3d(212px, 166px, 0);
+  }
+  100% {
+    transform: translate3d(212px, 130px, 0);
+  }
+}
+
+@keyframes cs-elec-pulse {
+  from {
+    stroke-dashoffset: 76;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cs-node-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes cs-tech-gantry {
+  0%,
+  100% {
+    transform: translate3d(90px, 0, 0);
+  }
+  50% {
+    transform: translate3d(164px, 0, 0);
+  }
+}
+
+@keyframes cs-tech-brush {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes cs-tech-layer {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  24%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cs-intern-climber {
+  0% {
+    transform: translate3d(76px, 134px, 0);
+  }
+  20% {
+    transform: translate3d(118px, 114px, 0);
+  }
+  40% {
+    transform: translate3d(160px, 94px, 0);
+  }
+  60% {
+    transform: translate3d(202px, 74px, 0);
+  }
+  78%,
+  92% {
+    transform: translate3d(244px, 54px, 0);
+  }
+  100% {
+    transform: translate3d(76px, 134px, 0);
+  }
+}
+
+@keyframes cs-lateral-node {
+  0% {
+    transform: translate3d(56px, 122px, 0);
+    opacity: 0;
+  }
+  15% {
+    transform: translate3d(56px, 122px, 0);
+    opacity: 1;
+  }
+  48% {
+    transform: translate3d(144px, 92px, 0);
+    opacity: 1;
+  }
+  78% {
+    transform: translate3d(240px, 112px, 0);
+    opacity: 1;
+  }
+  94%,
+  100% {
+    transform: translate3d(240px, 112px, 0);
+    opacity: 0;
+  }
+}
+
+.cs-draw-520 {
+  stroke-dasharray: 520;
+  stroke-dashoffset: 0;
+}
+.cs-draw-200 {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 0;
+}
+
+/* Frozen Final State for Side Cards & Waiting-to-Settle Cards */
+.careers-spot-card:not(.is-scene-playing) .cs-anim {
+  animation: none !important;
+}
+.careers-spot-card:not(.is-active) .arch-pencil,
+.careers-spot-card:not(.is-active) .mech-laser,
+.careers-spot-card:not(.is-active) .tech-spark,
+.careers-spot-card:not(.is-active) .lateral-node-2 {
+  opacity: 0;
+}
+.careers-spot-card:not(.is-active) .tech-gantry {
+  transform: translate3d(127px, 0, 0);
+}
+.careers-spot-card:not(.is-active) .intern-climber {
+  transform: translate3d(244px, 54px, 0);
+}
+.careers-spot-card:not(.is-active) .lateral-node-1 {
+  transform: translate3d(240px, 112px, 0);
+}
+
+/* Active Settled Scene Entrance + ~25% Calmer Loops */
+.careers-spot-card.is-active.is-scene-playing .cs-anim {
+  will-change: transform, opacity;
+}
+.careers-spot-card.is-active.is-scene-playing .cs-draw-520 {
+  stroke-dashoffset: 520;
+  animation: cs-draw-520 1.75s var(--ease-editorial) forwards;
+}
+.careers-spot-card.is-active.is-scene-playing .cs-draw-200 {
+  stroke-dashoffset: 200;
+  animation: cs-draw-200 1.4s var(--ease-editorial) 0.4s forwards;
+}
+
+.careers-spot-card.is-active.is-scene-playing .arch-win {
+  opacity: 0;
+  animation: cs-fade-in 0.55s var(--ease-editorial) forwards;
+}
+.careers-spot-card.is-active.is-scene-playing .arch-pencil {
+  animation: cs-arch-pencil 8.8s ease-in-out infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .arch-ruler {
+  animation: cs-arch-ruler 8.8s ease-in-out infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .arch-compass {
+  transform-origin: 240px 86px;
+  animation: cs-arch-compass 8.1s ease-in-out infinite;
+}
+
+.careers-spot-card.is-active.is-scene-playing .civil-col {
+  opacity: 0;
+  animation: cs-civil-col 0.75s var(--ease-editorial) forwards;
+}
+.careers-spot-card.is-active.is-scene-playing .civil-crane-jib {
+  transform-origin: 0 0;
+  animation: cs-civil-jib 10s ease-in-out infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .civil-load {
+  animation: cs-civil-load 3.25s ease-in-out infinite;
+}
+
+.careers-spot-card.is-active.is-scene-playing .mech-gear-1 {
+  animation: cs-spin-cw 11.25s linear infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .mech-gear-2 {
+  animation: cs-spin-ccw 7.5s linear infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .mech-gear-3 {
+  animation: cs-spin-cw 5.625s linear infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .mech-turbine {
+  animation: cs-spin-cw 8.75s linear infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .mech-laser {
+  animation: cs-mech-laser 8.1s linear infinite;
+}
+
+.careers-spot-card.is-active.is-scene-playing .elec-pulse-trace {
+  stroke-dasharray: 24 14;
+  animation: cs-elec-pulse 2.5s linear infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .elec-node-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cs-node-ping 3s ease-out infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .elec-bulb-halo {
+  animation: cap-pulse-tag 3s ease-in-out infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .elec-win {
+  opacity: 0;
+  animation: cs-fade-in 0.5s var(--ease-editorial) forwards;
+}
+
+.careers-spot-card.is-active.is-scene-playing .tech-layer {
+  opacity: 0;
+  animation: cs-tech-layer 8.1s ease-in-out infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .tech-gantry {
+  animation: cs-tech-gantry 4s ease-in-out infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .tech-spark {
+  animation: cs-fade-in 0.45s ease-in-out alternate infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .tech-brush {
+  transform-origin: 274px 93px;
+  animation: cs-tech-brush 3s ease-in-out infinite;
+}
+
+.careers-spot-card.is-active.is-scene-playing .intern-step {
+  opacity: 0;
+  animation: cs-fade-in 0.55s var(--ease-editorial) forwards;
+}
+.careers-spot-card.is-active.is-scene-playing .intern-climber {
+  animation: cs-intern-climber 9.4s ease-in-out infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .intern-summit-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cs-node-ping 3.25s ease-out infinite;
+}
+
+.careers-spot-card.is-active.is-scene-playing .lateral-win {
+  opacity: 0;
+  animation: cs-fade-in 0.55s var(--ease-editorial) forwards;
+}
+.careers-spot-card.is-active.is-scene-playing .lateral-node-1 {
+  animation: cs-lateral-node 8.75s ease-in-out infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .lateral-node-2 {
+  animation: cs-lateral-node 8.75s ease-in-out 2s infinite;
+}
+.careers-spot-card.is-active.is-scene-playing .lateral-join-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cs-node-ping 4.4s ease-out infinite;
+}
+
+/* Pause Active Scene Loops Whenever Stage Is Paused or Off-Screen */
+.careers-spot-stage.is-paused .careers-spot-card.is-active .cs-anim {
+  animation-play-state: paused !important;
+}
+
+.careers-spot-card[data-visible='false'] {
+  transition:
+    transform var(--glide-ms, 1400ms) cubic-bezier(0.25, 0.1, 0.25, 1) 120ms,
+    opacity var(--glide-ms, 1400ms) cubic-bezier(0.25, 0.1, 0.25, 1) 120ms,
+    filter var(--glide-ms, 1400ms) cubic-bezier(0.25, 0.1, 0.25, 1) 120ms,
+    border-color 0.35s var(--ease-editorial),
+    box-shadow 0.4s var(--ease-editorial),
+    visibility 0s linear calc(var(--glide-ms, 1400ms) + 120ms);
+}
+
+@media (min-width: 768px) {
+  .careers-spot-card {
+    transform: translate3d(var(--sp-x, 0%), var(--sp-y, 0px), 0)
+      scale(var(--sp-scale, 1))
+      rotateY(var(--sp-ry, 0deg));
+  }
+}
+
+.careers-spot-card[data-active='true'] {
+  border-color: var(--c-brass);
+  box-shadow: 0 20px 50px rgba(14, 15, 17, 0.25);
+}
+
+.careers-card-spotlight {
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mx) var(--my),
+    rgba(184, 147, 90, 0.17),
+    transparent 70%
+  );
+  transition: opacity 0.28s var(--ease-editorial);
+}
+
+.careers-card-footer {
+  transform: translateY(100%);
+  opacity: 0;
+  transition:
+    transform 0.3s var(--ease-editorial),
+    opacity 0.25s var(--ease-editorial);
+}
+
+.careers-card-arrow {
+  transition: transform 0.25s var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .careers-spot-card[data-active='true']:hover {
+    background-color: var(--c-card-hover);
+  }
+
+  .careers-spot-card[data-active='true']:hover .careers-card-spotlight {
+    opacity: 1;
+  }
+
+  .careers-spot-card[data-active='true']:hover .careers-card-footer {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .careers-spot-card[data-active='true']:hover .careers-card-arrow {
+    transform: translate3d(2px, -2px, 0);
+  }
+}
+
+.careers-spot-card[data-active='true']:focus-visible .careers-card-footer {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.careers-spot-card[data-active='true']:focus-visible .careers-card-arrow {
+  transform: translate3d(2px, -2px, 0);
+}
+
+@keyframes careers-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.careers-progress-bar {
+  transform-origin: left center;
+  animation-name: careers-progress-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
 .cap-reduced-grid {
   display: none;
+}
+
+/* Video Showcase Split Text Panel & Progress Bar */
+@keyframes video-panel-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.video-panel-enter {
+  animation: video-panel-enter 0.5s var(--ease-editorial) both;
+}
+
+@keyframes video-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.video-progress-bar {
+  transform-origin: left center;
+  animation-name: video-progress-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
 }
 
 /* Respect Reduced Motion Preferences */
@@ -630,16 +1495,86 @@
   .cap-sensor-ring,
   .cap-scale-pulse,
   .cap-stage-text,
+  .cap-scene-enter,
+  .ap-beacon-sweep,
+  .ap-runway-light,
+  .ap-live-plane,
+  .video-panel-enter,
+  .video-progress-bar,
+  .careers-spark-dot::after,
+  .careers-ripple,
+  .careers-progress-bar,
+  .careers-spot-card.is-active .cs-anim,
+  .careers-spot-card.is-active .careers-card-head,
   .work-card-enter {
     animation: none !important;
+  }
+
+  .careers-spot-card,
+  .careers-stage-glow {
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+
+  .careers-spot-card .cs-draw-520,
+  .careers-spot-card .cs-draw-200 {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .careers-spot-card .arch-win,
+  .careers-spot-card .elec-win,
+  .careers-spot-card .lateral-win,
+  .careers-spot-card .intern-step,
+  .careers-spot-card .civil-col,
+  .careers-spot-card .tech-layer {
+    opacity: 1 !important;
+  }
+
+  .careers-spot-card .arch-pencil,
+  .careers-spot-card .mech-laser,
+  .careers-spot-card .tech-spark,
+  .careers-spot-card .lateral-node-2 {
+    opacity: 0 !important;
+  }
+
+  .careers-spot-card .tech-gantry {
+    transform: translate3d(127px, 0, 0) !important;
+  }
+
+  .careers-spot-card .intern-climber {
+    transform: translate3d(244px, 54px, 0) !important;
+  }
+
+  .careers-spot-card .lateral-node-1 {
+    transform: translate3d(240px, 112px, 0) !important;
+  }
+
+  .careers-spot-card.is-active .careers-scene-grid,
+  .careers-spot-card.is-active .cs-layer-mid,
+  .careers-spot-card.is-active .cs-layer-fg {
+    transform: none !important;
+  }
+
+  .careers-underline {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  .careers-card-spotlight {
+    display: none !important;
   }
 
   .cap-svg-stage .cap-svg-layer,
   .cap-svg-stage .cap-rise,
   .cap-svg-stage .cap-tree,
-  .cap-svg-stage .cap-window {
+  .cap-svg-stage .ap-runway-light {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+  }
+
+  .cap-svg-stage .cap-window {
+    opacity: 1 !important;
     transition: none !important;
   }
 
@@ -650,5 +1585,10 @@
 
   .cap-svg-stage .cap-laser-head {
     display: none !important;
+  }
+
+  .cap-svg-stage .ap-live-plane {
+    opacity: 1 !important;
+    transform: translate3d(252px, 356px, 0) !important;
   }
 }

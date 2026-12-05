@@ -56,12 +56,12 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Navigation Links */}
-          <ul className="hidden lg:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-6 xl:gap-8">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="inline-flex items-center min-h-[44px] px-1 text-sm tracking-wide text-[#F5F2EC]/85 hover:text-[#B8935A] transition-colors duration-200"
+                  className="inline-flex items-center min-h-[44px] px-1 text-sm tracking-wide text-[#F5F2EC]/85 hover:text-[#B8935A] transition-colors duration-200 whitespace-nowrap"
                 >
                   {item.label}
                 </a>
@@ -70,10 +70,10 @@ export default function Navbar() {
           </ul>
 
           {/* Desktop Primary CTA */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden lg:flex items-center shrink-0">
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 bg-[#B8935A] hover:bg-[#C9A46C] text-[#0E0F11] text-sm font-medium tracking-wide rounded-[2px] transition-colors duration-200"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 bg-[#B8935A] hover:bg-[#C9A46C] text-[#0E0F11] text-sm font-medium tracking-wide rounded-[2px] transition-colors duration-200 whitespace-nowrap"
             >
               Start a Project
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -115,17 +115,17 @@ export default function Navbar() {
             </button>
           </div>
 
-          <ul className="flex flex-col gap-2 my-auto py-8">
+          <ul className="flex flex-col gap-1 my-auto py-4">
             {NAV_LINKS.map((item, idx) => (
               <li key={item.href} className="border-b border-[var(--border-dark)]">
                 <a
                   href={item.href}
                   onClick={handleLinkClick}
-                  className="flex items-center justify-between min-h-[56px] py-3 font-display text-3xl text-[#F5F2EC] hover:text-[#B8935A] transition-colors"
+                  className="flex items-center justify-between min-h-[52px] py-2.5 font-display text-2xl sm:text-3xl text-[#F5F2EC] hover:text-[#B8935A] transition-colors"
                 >
                   <span>{item.label}</span>
-                  <span className="font-sans text-xs tracking-widest text-[#B8935A]">
-                    0{idx + 1}
+                  <span className="font-sans text-xs tracking-widest text-[#B8935A] tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </a>
               </li>

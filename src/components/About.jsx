@@ -1,16 +1,14 @@
-import { ArrowUpRight } from 'lucide-react';
 import {
   ABOUT_CONTENT,
-  CAREERS_CONTENT,
   SITE_META,
 } from '../data/siteContent';
 import Reveal from './Reveal';
 import CapabilitiesShowcase from './CapabilitiesShowcase';
 
 /**
- * About / Why Us: 38-year studio story, differentiators, full-bleed Build Journey, and careers.
+ * About / Why Us: 38-year studio story, differentiators, and full-bleed Build Journey.
  */
-export default function About({ onSelectCareer }) {
+export default function About() {
   return (
     <section id="about" className="section-light section-pad border-b border-[var(--border-light)]">
       <div className="container-editorial pb-16">
@@ -82,52 +80,6 @@ export default function About({ onSelectCareer }) {
 
       {/* Full-bleed Dark Build Journey Showcase */}
       <CapabilitiesShowcase />
-
-      {/* Careers Strip */}
-      {CAREERS_CONTENT.roles.length > 0 && (
-        <div className="container-editorial">
-          <Reveal className="pt-14 sm:pt-16">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-              <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="inline-block w-6 h-[1px] bg-[#B8935A]" aria-hidden="true" />
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#4B4842] font-medium">
-                    {CAREERS_CONTENT.eyebrow}
-                  </p>
-                </div>
-                <h3 className="font-display text-2xl sm:text-3xl text-[#0E0F11]">
-                  {CAREERS_CONTENT.title}
-                </h3>
-              </div>
-              <p className="text-sm text-[#4B4842] max-w-md">{CAREERS_CONTENT.description}</p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {CAREERS_CONTENT.roles.map((role) => (
-                <a
-                  key={role.title}
-                  href="#contact"
-                  onClick={() => onSelectCareer?.(role.title)}
-                  className="group flex items-center justify-between gap-3 min-h-[64px] p-4 bg-[#EBE6DC]/65 hover:bg-[#0E0F11] border border-[var(--border-light)] hover:border-[#0E0F11] rounded-[2px] transition-colors"
-                >
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#0E0F11] group-hover:text-[#F5F2EC] transition-colors truncate">
-                      {role.title}
-                    </p>
-                    <p className="text-xs text-[#4B4842] group-hover:text-[#B3AEA4] transition-colors mt-0.5">
-                      {role.qualification}
-                    </p>
-                  </div>
-                  <ArrowUpRight
-                    className="w-4 h-4 text-[#7A5B2B] group-hover:text-[#B8935A] shrink-0 transition-colors"
-                    aria-hidden="true"
-                  />
-                </a>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      )}
     </section>
   );
 }

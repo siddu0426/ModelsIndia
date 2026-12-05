@@ -79,7 +79,6 @@ function loadYouTubeAPI() {
 function SlideThumbnail({
   videoId,
   title,
-  caption,
   showPlayFallback,
   onManualPlay,
   className = '',
@@ -100,7 +99,7 @@ function SlideThumbnail({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#0E0F11]/90 via-[#0E0F11]/25 to-[#0E0F11]/35"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0F11]/60 via-transparent to-[#0E0F11]/25"
       />
 
       {showPlayFallback && (
@@ -115,13 +114,6 @@ function SlideThumbnail({
           </span>
         </button>
       )}
-
-      <div className="pointer-events-none absolute bottom-3 left-3 right-16 sm:bottom-6 sm:left-6 sm:right-24">
-        <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#B8935A] mb-0.5 sm:mb-1 truncate">
-          {caption}
-        </p>
-        <p className="font-display text-sm sm:text-2xl text-[#F5F2EC] truncate">{title}</p>
-      </div>
     </div>
   );
 }
@@ -141,6 +133,9 @@ export default function VideoShowcase() {
             id: parseYouTubeId(YOUTUBE_CONFIG.featuredVideo.id),
             title: YOUTUBE_CONFIG.featuredVideo.title,
             caption: YOUTUBE_CONFIG.featuredVideo.caption || 'Featured Studio Reel',
+            description: YOUTUBE_CONFIG.featuredVideo.description,
+            points: YOUTUBE_CONFIG.featuredVideo.points,
+            tags: YOUTUBE_CONFIG.featuredVideo.tags,
           },
         ]
       : [];
@@ -149,6 +144,9 @@ export default function VideoShowcase() {
       title: vid.title,
       caption: vid.duration ? `Studio Clip · ${vid.duration}` : 'Studio Film',
       duration: vid.duration,
+      description: vid.description,
+      points: vid.points,
+      tags: vid.tags,
     }));
     return [...featured, ...extra];
   }, []);
@@ -595,219 +593,373 @@ export default function VideoShowcase() {
           </Reveal>
         </div>
 
-        {/* Main 16:9 Autoplaying YouTube Carousel */}
+        {/* Screen-Reader Ordered Slide Descriptions */}
+        <ol className="sr-only">
+          {slides.map((slide, idx) => (
+            <li key={`sr-${idx}`}>
+              <span>
+                {slide.caption}: {slide.title}.
+              </span>
+              {slide.description ? <span> {slide.description}</span> : null}
+              {slide.points?.length ? <span> Key points: {slide.points.join('; ')}.</span> : null}
+              {slide.tags?.length ? <span> Tags: {slide.tags.join(', ')}.</span> : null}
+            </li>
+          ))}
+        </ol>
+
+        {/* Split Layout: 50% Video Carousel (Left) + 50% Synchronized Info Panel (Right) */}
         <Reveal>
-          <div
-            ref={carouselRef}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Studio films"
-            tabIndex={0}
-            onKeyDown={handleKeyDown}
-            onPointerEnter={handlePointerEnter}
-            onPointerLeave={handlePointerLeave}
-            onFocus={(e) => {
-              // Pause only for keyboard focus (:focus-visible), never on touch taps
-              if (e.target.matches?.(':focus-visible')) {
-                setIsFocused(true);
-              }
-            }}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget)) {
-                setIsFocused(false);
-              }
-            }}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            onTouchCancel={handleTouchCancel}
-            className="relative w-full aspect-video bg-[#16181C] border border-[var(--border-dark)] rounded-[2px] overflow-hidden shadow-2xl focus-visible:outline-none"
-          >
-            {/* Horizontal Flex Track */}
-            <div
-              className="flex h-full w-full"
-              style={{
-                transform: `translate3d(-${safeIndex * 100}%, 0, 0)`,
-                transition: reducedMotion
-                  ? 'none'
-                  : 'transform 700ms var(--ease-editorial)',
-              }}
-            >
-              {slides.map((slide, idx) => {
-                const isActive = idx === safeIndex;
-                const mountLivePlayer = isActive && hasEntered;
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {/* LEFT HALF: 16:9 Autoplaying YouTube Carousel + Controls Bar */}
+            <div className="min-w-0">
+              <div
+                ref={carouselRef}
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Studio films"
+                tabIndex={0}
+                onKeyDown={handleKeyDown}
+                onPointerEnter={handlePointerEnter}
+                onPointerLeave={handlePointerLeave}
+                onFocus={(e) => {
+                  // Pause only for keyboard focus (:focus-visible), never on touch taps
+                  if (e.target.matches?.(':focus-visible')) {
+                    setIsFocused(true);
+                  }
+                }}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) {
+                    setIsFocused(false);
+                  }
+                }}
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+                onTouchCancel={handleTouchCancel}
+                className="relative w-full aspect-video bg-[#16181C] border border-[var(--border-dark)] rounded-[2px] overflow-hidden shadow-2xl focus-visible:outline-none"
+              >
+                {/* Horizontal Flex Track */}
+                <div
+                  className="flex h-full w-full"
+                  style={{
+                    transform: `translate3d(-${safeIndex * 100}%, 0, 0)`,
+                    transition: reducedMotion
+                      ? 'none'
+                      : 'transform 700ms var(--ease-editorial)',
+                  }}
+                >
+                  {slides.map((slide, idx) => {
+                    const isActive = idx === safeIndex;
+                    const mountLivePlayer = isActive && hasEntered;
 
-                return (
-                  <div
-                    key={idx}
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-label={`${idx + 1} of ${slides.length}`}
-                    className="relative w-full h-full shrink-0 bg-[#16181C]"
-                  >
-                    {mountLivePlayer ? (
-                      <div className="relative w-full h-full">
-                        <div ref={playerContainerRef} className="w-full h-full" />
+                    return (
+                      <div
+                        key={idx}
+                        role="group"
+                        aria-roledescription="slide"
+                        aria-label={`${idx + 1} of ${slides.length}`}
+                        className="relative w-full h-full shrink-0 bg-[#16181C]"
+                      >
+                        {mountLivePlayer ? (
+                          <div className="relative w-full h-full">
+                            <div ref={playerContainerRef} className="w-full h-full" />
 
-                        {autoplayBlocked ? (
+                            {autoplayBlocked ? (
+                              <SlideThumbnail
+                                videoId={slide.id}
+                                title={slide.title}
+                                showPlayFallback
+                                onManualPlay={handleManualPlay}
+                                className="absolute inset-0 z-10"
+                              />
+                            ) : (
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0E0F11]/65 via-transparent to-transparent"
+                              />
+                            )}
+                          </div>
+                        ) : (
                           <SlideThumbnail
                             videoId={slide.id}
                             title={slide.title}
-                            caption={slide.caption}
-                            showPlayFallback
+                            showPlayFallback={false}
                             onManualPlay={handleManualPlay}
-                            className="absolute inset-0 z-10"
                           />
-                        ) : (
-                          <>
-                            {/* Bottom Caption Overlay */}
-                            <div
-                              aria-hidden="true"
-                              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-28 bg-gradient-to-t from-[#0E0F11]/90 via-[#0E0F11]/40 to-transparent"
-                            />
-                            <div className="pointer-events-none absolute bottom-3 left-3 right-16 sm:bottom-6 sm:left-6 sm:right-24">
-                              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#B8935A] mb-0.5 sm:mb-1 truncate">
-                                {slide.caption}
-                              </p>
-                              <p className="font-display text-sm sm:text-2xl text-[#F5F2EC] truncate">
-                                {slide.title}
-                              </p>
-                            </div>
-                          </>
                         )}
                       </div>
-                    ) : (
-                      <SlideThumbnail
-                        videoId={slide.id}
-                        title={slide.title}
-                        caption={slide.caption}
-                        showPlayFallback={false}
-                        onManualPlay={handleManualPlay}
-                      />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+                    );
+                  })}
+                </div>
 
-            {/* Mute / Unmute Toggle (bottom-right, above the caption) */}
-            {hasEntered && !autoplayBlocked && (
-              <button
-                type="button"
-                onClick={handleToggleMute}
-                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-                aria-pressed={!isMuted}
-                className="absolute bottom-14 sm:bottom-20 right-3 sm:right-6 z-20 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3 bg-[#0E0F11]/85 hover:bg-[#B8935A] text-[#B8935A] hover:text-[#0E0F11] border border-[#B8935A]/60 rounded-[2px] text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"
-              >
-                {isMuted ? (
+                {/* Mute / Unmute Toggle */}
+                {hasEntered && !autoplayBlocked && (
+                  <button
+                    type="button"
+                    onClick={handleToggleMute}
+                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                    aria-pressed={!isMuted}
+                    className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3 bg-[#0E0F11]/85 hover:bg-[#B8935A] text-[#B8935A] hover:text-[#0E0F11] border border-[#B8935A]/60 rounded-[2px] text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                  >
+                    {isMuted ? (
+                      <>
+                        <VolumeX className="w-4 h-4" aria-hidden="true" />
+                        <span className="hidden sm:inline">Muted</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="w-4 h-4" aria-hidden="true" />
+                        <span className="hidden sm:inline">Sound On</span>
+                      </>
+                    )}
+                  </button>
+                )}
+
+                {/* Prev / Next Carousel Arrows (overlaid on sm+ screens; in bar below on mobile) */}
+                {hasMultiple && (
                   <>
-                    <VolumeX className="w-4 h-4" aria-hidden="true" />
-                    <span className="hidden sm:inline">Muted</span>
-                  </>
-                ) : (
-                  <>
-                    <Volume2 className="w-4 h-4" aria-hidden="true" />
-                    <span className="hidden sm:inline">Sound On</span>
+                    <button
+                      type="button"
+                      onClick={() => goToSlide(safeIndex - 1)}
+                      aria-label="Previous video"
+                      className="hidden sm:inline-flex items-center justify-center absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-[#0E0F11]/80 hover:bg-[#B8935A] text-[#F5F2EC] hover:text-[#0E0F11] border border-[var(--border-dark)] hover:border-[#B8935A] rounded-[2px] transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => goToSlide(safeIndex + 1)}
+                      aria-label="Next video"
+                      className="hidden sm:inline-flex items-center justify-center absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-[#0E0F11]/80 hover:bg-[#B8935A] text-[#F5F2EC] hover:text-[#0E0F11] border border-[var(--border-dark)] hover:border-[#B8935A] rounded-[2px] transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                    </button>
                   </>
                 )}
-              </button>
-            )}
-
-            {/* Prev / Next Carousel Arrows (overlaid on sm+ screens; in bar below on mobile) */}
-            {hasMultiple && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => goToSlide(safeIndex - 1)}
-                  aria-label="Previous video"
-                  className="hidden sm:inline-flex items-center justify-center absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-[#0E0F11]/80 hover:bg-[#B8935A] text-[#F5F2EC] hover:text-[#0E0F11] border border-[var(--border-dark)] hover:border-[#B8935A] rounded-[2px] transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => goToSlide(safeIndex + 1)}
-                  aria-label="Next video"
-                  className="hidden sm:inline-flex items-center justify-center absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-[#0E0F11]/80 hover:bg-[#B8935A] text-[#F5F2EC] hover:text-[#0E0F11] border border-[var(--border-dark)] hover:border-[#B8935A] rounded-[2px] transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-5 h-5" aria-hidden="true" />
-                </button>
-              </>
-            )}
-          </div>
-
-          {/* Carousel Controls Bar: Auto-rotation Toggle + Dot Indicators + Mobile Arrows */}
-          {hasMultiple && (
-            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 mt-4">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => goToSlide(safeIndex - 1)}
-                  aria-label="Previous video"
-                  className="sm:hidden inline-flex items-center justify-center w-11 h-11 bg-[#16181C] border border-[var(--border-dark)] hover:border-[#B8935A] text-[#F5F2EC] hover:text-[#B8935A] rounded-[2px] transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAutoRotateUser((prev) => !prev)}
-                  aria-label={
-                    autoRotateUser
-                      ? 'Pause automatic slide rotation'
-                      : 'Resume automatic slide rotation'
-                  }
-                  aria-pressed={!autoRotateUser}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-3 sm:px-3.5 bg-[#16181C] border border-[var(--border-dark)] hover:border-[#B8935A] text-xs uppercase tracking-[0.14em] text-[#B3AEA4] hover:text-[#B8935A] rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  {autoRotateEnabled ? (
-                    <>
-                      <Pause className="w-3.5 h-3.5 text-[#B8935A]" aria-hidden="true" />
-                      <span>Pause</span>
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-3.5 h-3.5 text-[#B8935A]" aria-hidden="true" />
-                      <span>Auto</span>
-                    </>
-                  )}
-                </button>
               </div>
 
-              <div className="flex items-center justify-center gap-0.5 sm:gap-1 order-last sm:order-none w-full sm:w-auto">
-                {slides.map((slide, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => goToSlide(idx)}
-                    aria-label={`View film ${idx + 1}: ${slide.title}`}
-                    aria-current={idx === safeIndex ? 'true' : undefined}
-                    className="inline-flex items-center justify-center w-11 h-11 group cursor-pointer"
-                  >
-                    <span
-                      className={`block h-[2px] transition-all duration-300 ${
-                        idx === safeIndex
-                          ? 'w-7 bg-[#B8935A]'
-                          : 'w-3 bg-[#F5F2EC]/30 group-hover:bg-[#F5F2EC]/60'
-                      }`}
-                    />
-                  </button>
-                ))}
-              </div>
+              {/* Carousel Controls Bar: Auto-rotation Toggle + Dot Indicators + Mobile Arrows */}
+              {hasMultiple && (
+                <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 mt-4">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => goToSlide(safeIndex - 1)}
+                      aria-label="Previous video"
+                      className="sm:hidden inline-flex items-center justify-center w-11 h-11 bg-[#16181C] border border-[var(--border-dark)] hover:border-[#B8935A] text-[#F5F2EC] hover:text-[#B8935A] rounded-[2px] transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAutoRotateUser((prev) => !prev)}
+                      aria-label={
+                        autoRotateUser
+                          ? 'Pause automatic slide rotation'
+                          : 'Resume automatic slide rotation'
+                      }
+                      aria-pressed={!autoRotateUser}
+                      className="inline-flex items-center gap-2 min-h-[44px] px-3 sm:px-3.5 bg-[#16181C] border border-[var(--border-dark)] hover:border-[#B8935A] text-xs uppercase tracking-[0.14em] text-[#B3AEA4] hover:text-[#B8935A] rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      {autoRotateEnabled ? (
+                        <>
+                          <Pause className="w-3.5 h-3.5 text-[#B8935A]" aria-hidden="true" />
+                          <span>Pause</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play className="w-3.5 h-3.5 text-[#B8935A]" aria-hidden="true" />
+                          <span>Auto</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
 
-              <div className="flex items-center gap-2">
-                <span className="text-xs tracking-[0.18em] text-[#B3AEA4] tabular-nums">
-                  0{safeIndex + 1} / 0{slides.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => goToSlide(safeIndex + 1)}
-                  aria-label="Next video"
-                  className="sm:hidden inline-flex items-center justify-center w-11 h-11 bg-[#16181C] border border-[var(--border-dark)] hover:border-[#B8935A] text-[#F5F2EC] hover:text-[#B8935A] rounded-[2px] transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
+                  <div className="flex items-center justify-center gap-0.5 sm:gap-1 order-last sm:order-none w-full sm:w-auto">
+                    {slides.map((slide, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => goToSlide(idx)}
+                        aria-label={`View film ${idx + 1}: ${slide.title}`}
+                        aria-current={idx === safeIndex ? 'true' : undefined}
+                        className="inline-flex items-center justify-center w-11 h-11 group cursor-pointer"
+                      >
+                        <span
+                          className={`block h-[2px] transition-all duration-300 ${
+                            idx === safeIndex
+                              ? 'w-7 bg-[#B8935A]'
+                              : 'w-3 bg-[#F5F2EC]/30 group-hover:bg-[#F5F2EC]/60'
+                          }`}
+                        />
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs tracking-[0.18em] text-[#B3AEA4] tabular-nums">
+                      {String(safeIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => goToSlide(safeIndex + 1)}
+                      aria-label="Next video"
+                      className="sm:hidden inline-flex items-center justify-center w-11 h-11 bg-[#16181C] border border-[var(--border-dark)] hover:border-[#B8935A] text-[#F5F2EC] hover:text-[#B8935A] rounded-[2px] transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
-          )}
+
+            {/* RIGHT HALF: Synchronized Slide Details Panel (CSS-grid height lock prevents jumps) */}
+            <div aria-live="off" className="min-w-0 flex flex-col justify-between lg:min-h-[360px]">
+              <div className="grid">
+                {/* Invisible Height-Lock Sizer across all slides so panel never jumps */}
+                {slides.map((slide, idx) => {
+                  const sizerNum = `${String(idx + 1).padStart(2, '0')} / ${String(
+                    slides.length
+                  ).padStart(2, '0')}`;
+                  return (
+                    <div
+                      key={`sizer-${idx}`}
+                      aria-hidden="true"
+                      className="col-start-1 row-start-1 invisible pointer-events-none select-none flex flex-col justify-between gap-5"
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="inline-block w-5 h-[1px] shrink-0" />
+                            <p className="text-xs uppercase tracking-[0.18em] font-medium truncate">
+                              {slide.caption}
+                            </p>
+                          </div>
+                          <span className="text-xs tracking-[0.18em] tabular-nums shrink-0">
+                            {sizerNum}
+                          </span>
+                        </div>
+                        <p className="type-h3 mb-3">{slide.title}</p>
+                        {slide.description && <p className="type-body mb-5">{slide.description}</p>}
+                        {slide.points?.length > 0 && (
+                          <ul className="space-y-2.5 mb-5">
+                            {slide.points.map((pt) => (
+                              <li key={pt} className="flex items-start gap-3 text-sm leading-relaxed">
+                                <span className="inline-block w-1.5 h-1.5 mt-2 shrink-0" />
+                                <span>{pt}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {slide.tags?.length > 0 && (
+                          <div className="flex flex-wrap gap-2 mb-5">
+                            {slide.tags.map((tag) => (
+                              <span key={tag} className="text-xs px-3 py-1 border">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      <div className="pt-1">
+                        <span className="inline-flex items-center min-h-[44px] px-5 border text-sm">
+                          Discuss a similar project
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {/* Visible Animated Active Slide Panel */}
+                {activeSlide && (
+                  <div
+                    key={safeIndex}
+                    className={`col-start-1 row-start-1 flex flex-col justify-between gap-5 ${
+                      reducedMotion ? '' : 'video-panel-enter'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className="inline-block w-5 h-[1px] bg-[#B8935A] shrink-0" aria-hidden="true" />
+                          <p className="text-xs uppercase tracking-[0.18em] text-[#B8935A] font-medium truncate">
+                            {activeSlide.caption}
+                          </p>
+                        </div>
+                        <span className="text-xs tracking-[0.18em] text-[#B3AEA4] tabular-nums shrink-0">
+                          {String(safeIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+                        </span>
+                      </div>
+
+                      <h3 className="type-h3 text-[#F5F2EC] mb-3">{activeSlide.title}</h3>
+
+                      {activeSlide.description && (
+                        <p className="type-body text-[#B3AEA4] mb-5">{activeSlide.description}</p>
+                      )}
+
+                      {activeSlide.points?.length > 0 && (
+                        <ul className="space-y-2.5 mb-5">
+                          {activeSlide.points.map((point) => (
+                            <li
+                              key={point}
+                              className="flex items-start gap-3 text-sm text-[#F5F2EC]/90 leading-relaxed"
+                            >
+                              <span
+                                className="inline-block w-1.5 h-1.5 bg-[#B8935A] mt-2 shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+
+                      {activeSlide.tags?.length > 0 && (
+                        <div className="flex flex-wrap gap-2 mb-5">
+                          {activeSlide.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-xs px-3 py-1 bg-[#16181C] border border-[var(--border-dark)] text-[#B3AEA4] rounded-[2px]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="pt-1">
+                      <a
+                        href="#contact"
+                        className="inline-flex items-center gap-2 min-h-[44px] px-5 border border-[var(--border-dark)] hover:border-[#B8935A] text-sm text-[#F5F2EC] hover:text-[#B8935A] rounded-[2px] transition-colors"
+                      >
+                        <span>Discuss a similar project</span>
+                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Thin Brass Auto-Advance Progress Line */}
+              {hasMultiple && !reducedMotion && (
+                <div
+                  aria-hidden="true"
+                  className="mt-5 h-[1px] w-full bg-[var(--border-dark)] overflow-hidden"
+                >
+                  {autoRotateEnabled && (
+                    <div
+                      key={`${safeIndex}-${navVersion}`}
+                      className="video-progress-bar h-full w-full bg-[#B8935A]"
+                      style={{
+                        animationDuration: `${intervalMs}ms`,
+                        animationPlayState: shouldAutoAdvance ? 'running' : 'paused',
+                      }}
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
         </Reveal>
 
         {/* Optional Row of Additional Video Thumbnails */}

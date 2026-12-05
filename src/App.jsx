@@ -6,8 +6,9 @@ import TrustStrip from './components/TrustStrip';
 import Services from './components/Services';
 import FeaturedWork from './components/FeaturedWork';
 import VideoShowcase from './components/VideoShowcase';
-import Process from './components/Process';
-import Testimonials from './components/Testimonials';
+// import Process from './components/Process';
+// import Testimonials from './components/Testimonials';
+import Careers from './components/Careers';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -34,12 +35,8 @@ export default function App() {
         {/* 2. Hero (Dark) */}
         <Hero />
 
-        {/* 3. About / Differentiators / Capabilities / Careers (Light) */}
-        <About
-          onSelectCareer={(role) =>
-            setCareerSelection((prev) => ({ role, seq: prev.seq + 1 }))
-          }
-        />
+        {/* 3. About / Differentiators / Capabilities (Light) */}
+        <About />
 
         {/* 4. Trust Strip: 38+ Years / 100+ Projects / 13 Countries + Marquee Clients (Light) */}
         <TrustStrip />
@@ -53,13 +50,22 @@ export default function App() {
         {/* 7. See Our Work in Motion — Lite YouTube Facade (Dark) */}
         <VideoShowcase />
 
-        {/* 8. 5-Step Process Timeline (Light) */}
+        {/* 8. 5-Step Process Timeline (Light) — commented out for now
         <Process />
+        */}
 
-        {/* 9. Client Testimonials Carousel (Dark) */}
+        {/* 9. Client Testimonials Carousel (Dark) — commented out for now
         <Testimonials />
+        */}
 
-        {/* 10. Project Enquiry & Studio Contact (Light) */}
+        {/* 10. Studio Careers & Open Roles (Elevated Light) */}
+        <Careers
+          onSelectCareer={(role) =>
+            setCareerSelection((prev) => ({ role, seq: prev.seq + 1 }))
+          }
+        />
+
+        {/* 11. Project Enquiry & Studio Contact (Light) */}
         <Contact key={careerSelection.seq} prefilledType={careerSelection.role} />
       </main>
 

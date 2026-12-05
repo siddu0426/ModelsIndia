@@ -31,29 +31,68 @@ export const YOUTUBE_CONFIG = {
     id: YOUTUBE_FEATURED_VIDEO_ID,
     title: 'MODELS INDIA — Architectural Scale Models & Experience Centers',
     caption: 'Featured Studio Reel · 38+ Years of Precision Craft',
+    description:
+      'Precision 3D & Scaled Models for Architecture, Infrastructure, Aviation, Industrial, Engineering and Urban Development Projects.',
+    points: [
+      'Design Interpretation to Delivery & Installation',
+      'Laser cutting and 3D printing for accurate detailing',
+      'Interactive solutions with IoT, lighting and audio-visual integration',
+    ],
   },
   // Optional row of 2–3 additional videos below the main player.
   // Set to [] (empty array) to hide the secondary row.
   additionalVideos: [
+    // TODO: replace with copy specific to this video
     {
       id: 'q1QS0fzGEpg',
       title: 'Kingston Park Model',
       duration: '02:55',
+      description:
+        'Precision 3D & Scaled Models for Architecture, Infrastructure, Aviation, Industrial, Engineering and Urban Development Projects.',
+      points: [
+        'Design Interpretation to Delivery & Installation',
+        'Laser cutting and 3D printing for accurate detailing',
+        'Interactive solutions with IoT, lighting and audio-visual integration',
+      ],
     },
+    // TODO: replace with copy specific to this video
     {
       id: 'ymiIcr43Yxc',
       title: 'Smart City & Infrastructure Lighting Choreography',
       duration: '02:15',
+      description:
+        'Precision 3D & Scaled Models for Architecture, Infrastructure, Aviation, Industrial, Engineering and Urban Development Projects.',
+      points: [
+        'Design Interpretation to Delivery & Installation',
+        'Laser cutting and 3D printing for accurate detailing',
+        'Interactive solutions with IoT, lighting and audio-visual integration',
+      ],
     },
+    // TODO: replace with copy specific to this video
     {
       id: 'ymiIcr43Yxc',
       title: 'Industrial Process & Turbine Cutaway Engineering',
       duration: '01:48',
+      description:
+        'Precision 3D & Scaled Models for Architecture, Infrastructure, Aviation, Industrial, Engineering and Urban Development Projects.',
+      points: [
+        'Design Interpretation to Delivery & Installation',
+        'Laser cutting and 3D printing for accurate detailing',
+        'Interactive solutions with IoT, lighting and audio-visual integration',
+      ],
     },
+    // TODO: replace with copy specific to this video
     {
       id: 'ymiIcr43Yxc',
       title: 'Architectural Experience Center Walkthrough',
       duration: '03:04',
+      description:
+        'Precision 3D & Scaled Models for Architecture, Infrastructure, Aviation, Industrial, Engineering and Urban Development Projects.',
+      points: [
+        'Design Interpretation to Delivery & Installation',
+        'Laser cutting and 3D printing for accurate detailing',
+        'Interactive solutions with IoT, lighting and audio-visual integration',
+      ],
     },
   ],
 };
@@ -73,7 +112,8 @@ export const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
   { label: 'Work', href: '#work' },
-  { label: 'Process', href: '#process' },
+  // { label: 'Process', href: '#process' },
+  { label: 'Careers', href: '#careers' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -588,17 +628,21 @@ export const ABOUT_CONTENT = {
 
 export const CAREERS_CONTENT = {
   eyebrow: 'Careers at MODELS INDIA',
-  title: 'Build with our studio team.',
+  title: 'Build the Future with Models India',
   description:
-    'We welcome architects, engineers, and skilled craftspeople passionate about physical precision and spatial storytelling.',
+    'Join a team that transforms concepts into immersive 3D & Scaled Models and interactive Experience Centers.',
+  location: 'Madhapur, Hyderabad',
   roles: [
-    { title: 'Architects', qualification: 'B.Arch · Full-time' },
-    { title: 'Civil Engineering', qualification: 'Diploma · B.Tech Civil' },
-    { title: 'Mechanical Engineering', qualification: 'Diploma · B.Tech Mechanical' },
+    { title: 'Architects', qualification: 'B.Arch' },
+    { title: 'Civil Engineering', qualification: 'Diploma Civil, B.Tech Civil' },
+    { title: 'Mechanical Engineering', qualification: 'Diploma Mechanical, B.Tech Mechanical' },
     { title: 'Electrical Engineering', qualification: 'Diploma Electrical' },
     { title: 'Skilled Technicians', qualification: 'ITI Graduates' },
-    { title: 'Internships', qualification: 'B.Arch (4th / Final Year) · Diploma · Engineering' },
-    { title: 'Lateral Opportunities', qualification: '1–3 Years Relevant Experience' },
+    {
+      title: 'Internship Opportunities',
+      qualification: 'B.Arch (4th/Final Year), Diploma students, Engineering students',
+    },
+    { title: 'Lateral Opportunities', qualification: '1–3 years of experience' },
   ],
 };
 
@@ -649,7 +693,7 @@ export const CONTACT_CONTENT = {
     'Careers / Internship Application',
   ],
   studioDetails: {
-    addressLine1: '[ADDRESS — Street / Studio Plot]',
+    addressLine1: '1, Road Number 45, SBH Officers Colony, Mega Hills, Madhapur',
     addressLine2: 'Hyderabad, Telangana, India',
     email: '[EMAIL]', // e.g. info@modelsindia.com
     emailHref: 'mailto:info@modelsindia.com',
@@ -667,8 +711,3 @@ export const SOCIAL_LINKS = [
   { label: 'YouTube', href: 'https://youtube.com', icon: 'youtube' },
   { label: 'Facebook', href: 'https://facebook.com', icon: 'facebook' },
 ];
-
-export const FOOTER_CONTENT = {
-  summary:
-    'For over 38 years, MODELS INDIA has engineered precision 3D & scaled architectural, industrial, aviation, and smart-city models alongside immersive experience centers.',
-};
